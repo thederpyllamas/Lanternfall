@@ -1,6 +1,10 @@
 class_name RunTests
 extends SceneTree
 
+const Enemy = preload("res://scripts/entities/Enemy.gd")
+const EconomyManager = preload("res://scripts/core/EconomyManager.gd")
+const SaveManager = preload("res://scripts/core/SaveManager.gd")
+
 func _initialize() -> void:
 	print("--- LANTERNFALL HEADLESS UNIT TESTS START ---")
 	var passed = 0
