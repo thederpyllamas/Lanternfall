@@ -1,0 +1,6 @@
+{
+  "name": "Lanternfall",
+  "description": "An original 2D tower defense game with full BTD6 feature parity, built in Godot 4 targeting Vulkan 1.1/1.2.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

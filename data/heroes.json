@@ -1,0 +1,29 @@
+{
+  "wren": {
+    "name": "Wren",
+    "role": "Scout",
+    "max_level": 20,
+    "abilities": [
+      {"level": 3, "name": "Flare Scout", "cooldown": 30.0, "effect": "reveals_stealth_global"},
+      {"level": 10, "name": "Sniper Mark", "cooldown": 45.0, "effect": "crit_multiplier_aura"}
+    ]
+  },
+  "bram": {
+    "name": "Bram",
+    "role": "Smith",
+    "max_level": 20,
+    "abilities": [
+      {"level": 3, "name": "Anvil Bash", "cooldown": 25.0, "effect": "stun_and_armor_break"},
+      {"level": 10, "name": "Forgemaster Aura", "cooldown": 50.0, "effect": "buff_keeper_damage"}
+    ]
+  },
+  "ysolde": {
+    "name": "Ysolde",
+    "role": "Frost Mage",
+    "max_level": 20,
+    "abilities": [
+      {"level": 3, "name": "Glacial Spike", "cooldown": 35.0, "effect": "freeze_lane"},
+      {"level": 10, "name": "Blizzard Storm", "cooldown": 60.0, "effect": "map_wide_slow_and_damage"}
+    ]
+  }
+}

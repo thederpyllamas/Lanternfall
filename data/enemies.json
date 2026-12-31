@@ -1,0 +1,61 @@
+{
+  "mote": {
+    "name": "Mote",
+    "hp": 20,
+    "speed": 100.0,
+    "armor": 0,
+    "stealth": false,
+    "reward": 1
+  },
+  "skitter": {
+    "name": "Skitter",
+    "hp": 15,
+    "speed": 160.0,
+    "armor": 0,
+    "stealth": false,
+    "reward": 2
+  },
+  "husk": {
+    "name": "Husk",
+    "hp": 120,
+    "speed": 60.0,
+    "armor": 3,
+    "stealth": false,
+    "reward": 5
+  },
+  "shade": {
+    "name": "Shade",
+    "hp": 45,
+    "speed": 120.0,
+    "armor": 0,
+    "stealth": true,
+    "reward": 4
+  },
+  "splitter": {
+    "name": "Splitter",
+    "hp": 180,
+    "speed": 80.0,
+    "armor": 1,
+    "stealth": false,
+    "children": {"type": "mote", "count": 3},
+    "reward": 8
+  },
+  "mender": {
+    "name": "Mender",
+    "hp": 250,
+    "speed": 70.0,
+    "armor": 2,
+    "heal_aura": 15,
+    "stealth": false,
+    "reward": 12
+  },
+  "colossus": {
+    "name": "Colossus",
+    "hp": 3500,
+    "speed": 40.0,
+    "armor": 8,
+    "is_boss": true,
+    "stealth": false,
+    "reward": 100
+  }
+}

@@ -1,0 +1,102 @@
+[
+  {
+    "wave_id": 1,
+    "is_night": false,
+    "spawn_delay": 1.2,
+    "groups": [
+      {"enemy_type": "mote", "count": 15, "interval": 1.0}
+    ],
+    "reward": 50
+  },
+  {
+    "wave_id": 2,
+    "is_night": false,
+    "spawn_delay": 1.1,
+    "groups": [
+      {"enemy_type": "mote", "count": 20, "interval": 0.9},
+      {"enemy_type": "skitter", "count": 5, "interval": 0.8}
+    ],
+    "reward": 60
+  },
+  {
+    "wave_id": 3,
+    "is_night": false,
+    "spawn_delay": 1.0,
+    "groups": [
+      {"enemy_type": "skitter", "count": 15, "interval": 0.7},
+      {"enemy_type": "mote", "count": 15, "interval": 0.8}
+    ],
+    "reward": 70
+  },
+  {
+    "wave_id": 4,
+    "is_night": false,
+    "spawn_delay": 0.9,
+    "groups": [
+      {"enemy_type": "husk", "count": 2, "interval": 2.0},
+      {"enemy_type": "mote", "count": 20, "interval": 0.7}
+    ],
+    "reward": 85
+  },
+  {
+    "wave_id": 5,
+    "is_night": false,
+    "spawn_delay": 0.9,
+    "groups": [
+      {"enemy_type": "shade", "count": 5, "interval": 1.0},
+      {"enemy_type": "skitter", "count": 15, "interval": 0.6}
+    ],
+    "reward": 100
+  },
+  {
+    "wave_id": 10,
+    "is_night": true,
+    "spawn_delay": 0.8,
+    "groups": [
+      {"enemy_type": "shade", "count": 20, "interval": 0.8},
+      {"enemy_type": "husk", "count": 5, "interval": 1.5}
+    ],
+    "reward": 200
+  },
+  {
+    "wave_id": 20,
+    "is_night": false,
+    "spawn_delay": 1.0,
+    "groups": [
+      {"enemy_type": "colossus", "count": 1, "interval": 5.0},
+      {"enemy_type": "splitter", "count": 4, "interval": 2.0}
+    ],
+    "reward": 500
+  },
+  {
+    "wave_id": 40,
+    "is_night": true,
+    "spawn_delay": 0.8,
+    "groups": [
+      {"enemy_type": "colossus", "count": 2, "interval": 4.0},
+      {"enemy_type": "mender", "count": 6, "interval": 1.5}
+    ],
+    "reward": 1000
+  },
+  {
+    "wave_id": 60,
+    "is_night": false,
+    "spawn_delay": 0.7,
+    "groups": [
+      {"enemy_type": "colossus", "count": 3, "interval": 3.0},
+      {"enemy_type": "splitter", "count": 15, "interval": 1.0}
+    ],
+    "reward": 2000
+  },
+  {
+    "wave_id": 80,
+    "is_night": true,
+    "spawn_delay": 0.6,
+    "groups": [
+      {"enemy_type": "colossus", "count": 5, "interval": 2.5},
+      {"enemy_type": "mender", "count": 12, "interval": 1.0},
+      {"enemy_type": "shade", "count": 40, "interval": 0.5}
+    ],
+    "reward": 5000
+  }
+]

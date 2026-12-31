@@ -1,0 +1,30 @@
+{
+  "kinetic": {
+    "name": "Kinetic Mastery",
+    "perks": [
+      {"id": "sharp_edge", "name": "Sharp Edge", "cost": 100, "bonus": "slinger_damage_plus_10_percent"},
+      {"id": "heavy_impact", "name": "Heavy Impact", "cost": 250, "bonus": "harpooner_armor_pierce_plus_1"}
+    ]
+  },
+  "thermal": {
+    "name": "Thermal Mastery",
+    "perks": [
+      {"id": "hot_coals", "name": "Hot Coals", "cost": 120, "bonus": "kiln_burn_duration_plus_2s"},
+      {"id": "storm_surge", "name": "Storm Surge", "cost": 300, "bonus": "stormcaller_jumps_plus_2"}
+    ]
+  },
+  "economic": {
+    "name": "Economic Mastery",
+    "perks": [
+      {"id": "starter_savings", "name": "Starter Savings", "cost": 150, "bonus": "start_with_plus_100_coins"},
+      {"id": "compound_growth", "name": "Compound Growth", "cost": 350, "bonus": "miller_interest_plus_2_percent"}
+    ]
+  },
+  "hero": {
+    "name": "Hero Mastery",
+    "perks": [
+      {"id": "quick_study", "name": "Quick Study", "cost": 200, "bonus": "hero_xp_gain_plus_15_percent"},
+      {"id": "tactical_ready", "name": "Tactical Ready", "cost": 400, "bonus": "hero_ability_cooldown_minus_10_percent"}
+    ]
+  }
+}

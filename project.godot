@@ -1,0 +1,36 @@
+; Engine configuration file.
+; It is best edited using the editor UI and not directly,
+; since the parameters that go here are not all obvious.
+;
+; Format:
+;   - GJS resource format 3
+;
+
+config_version=5
+
+[application]
+
+config/name="Lanternfall"
+run/main_scene="res://scenes/Main.tscn"
+config/features=PackedStringArray("4.8", "Vulkan Mobile")
+config/icon="res://icon.svg"
+
+[display]
+
+window/size/viewport_width=720
+window/size/viewport_height=1280
+window/size/window_width_override=360
+window/size/window_height_override=640
+window/stretch/mode="canvas_items"
+window/stretch/aspect="keep"
+window/handheld/orientation="sensor"
+
+[rendering]
+
+renderer/rendering_method="mobile"
+textures/vram_compression/import_etc2_astc=true
+
+[physics]
+
+common/physics_ticks_per_second=30
+common/max_fps=30
