@@ -13,17 +13,34 @@ jobs:
       - name: Checkout Code
         uses: actions/checkout@v4
 
+      - name: Install Dependencies
+        run: |
+          sudo apt-get update
+          sudo apt-get install -y wget unzip libgl1 libglu1-mesa libxi6 libxcursor1 libxinerama1 libxrandr2 libglib2.0-0
+
+      - name: Download Godot & Export Templates
+        run: |
+          GODOT_VERSION="4.3-stable"
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz
+          
+          unzip -q Godot_v${GODOT_VERSION}_linux.x86_64.zip
+          mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot
+          chmod +x /usr/local/bin/godot
+          
+          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}
+          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz
+          # The zip inside tpz extracts to templates/
+          mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}/ || mv * ~/.local/share/godot/export_templates/${GODOT_VERSION}/ 2>/dev/null || true
+
       - name: Run Headless Unit Tests
-        uses: abarrak/godot-action@v1.2.0
-        with:
-          godot: 4.3-stable
-          args: --script tests/RunTests.gd
+        run: |
+          godot --headless --script tests/RunTests.gd
 
       - name: Export Godot Project (Linux Preset)
-        uses: abarrak/godot-action@v1.2.0
-        with:
-          godot: 4.3-stable
-          args: --headless --export-release "Linux" build/linux/lanternfall.x86_64
+        run: |
+          mkdir -p build/linux
+          godot --headless --export-release "Linux" build/linux/lanternfall.x86_64
 
       - name: Build AppImage
         run: |
@@ -31,11 +48,9 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/scalable/apps
           
-          # Copy binary
           cp build/linux/lanternfall.x86_64 AppDir/usr/bin/lanternfall
           chmod +x AppDir/usr/bin/lanternfall
           
-          # Create desktop entry and icon symlink
           cat << 'EOF' > AppDir/lanternfall.desktop
           [Desktop Entry]
           Name=Lanternfall
@@ -45,11 +60,15 @@ jobs:
           Categories=Game;
           EOF
           
-          cp icon.svg AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
+          if [ -f icon.svg ]; then
+            cp icon.svg AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
+          else
+            touch AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
+          fi
+          
           ln -s usr/share/icons/hicolor/scalable/apps/lanternfall.svg AppDir/lanternfall.svg
           ln -s usr/bin/lanternfall AppDir/AppRun
           
-          # Download appimagetool and generate AppImage
           wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
           chmod +x appimagetool-x86_64.AppImage
           ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir Lanternfall-x86_64.AppImage
