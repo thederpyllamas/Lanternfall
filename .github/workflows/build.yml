@@ -1,4 +1,4 @@
-name: Build Lanternfall AppImage
+name: Build Lanternfall ARM64 AppImage
 
 on:
   push:
@@ -8,7 +8,7 @@ on:
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04-arm
     steps:
       - name: Checkout Code
         uses: actions/checkout@v4
@@ -20,35 +20,31 @@ jobs:
 
       - name: Download Godot & Export Templates
         run: |
-          GODOT_VERSION="4.3-stable"
-          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.x86_64.zip
-          wget -q https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz
+          GODOT_VERSION="4.8-stable"
+          TEMPLATE_VERSION="${GODOT_VERSION/-/.}"
+          TEMPLATE_DIR="$HOME/.local/share/godot/export_templates/${TEMPLATE_VERSION}"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_linux.arm64.zip"
+          wget -q "https://github.com/godotengine/godot/releases/download/${GODOT_VERSION}/Godot_v${GODOT_VERSION}_export_templates.tpz"
           
-          unzip -q Godot_v${GODOT_VERSION}_linux.x86_64.zip
-          mv Godot_v${GODOT_VERSION}_linux.x86_64 /usr/local/bin/godot
+          unzip -q "Godot_v${GODOT_VERSION}_linux.arm64.zip"
+          mv "Godot_v${GODOT_VERSION}_linux.arm64" /usr/local/bin/godot
           chmod +x /usr/local/bin/godot
           
-          mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}
-          mkdir -p extracted_templates
-          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz -d extracted_templates
-          find extracted_templates -type f -exec mv {} ~/.local/share/godot/export_templates/${GODOT_VERSION}/ \;
-          
-          # Map Godot 4 linux_optimized template to linux_release if needed
-          if [ -f ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_optimized.x86_64 ]; then
-            cp ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_optimized.x86_64 ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_release.x86_64
-          fi
+          mkdir -p "$TEMPLATE_DIR" extracted_templates
+          unzip -q "Godot_v${GODOT_VERSION}_export_templates.tpz" -d extracted_templates
+          find extracted_templates -type f -exec cp {} "$TEMPLATE_DIR/" \;
           
           echo "Export templates present:"
-          ls -la ~/.local/share/godot/export_templates/${GODOT_VERSION}/
+          ls -la "$TEMPLATE_DIR"
 
       - name: Run Headless Unit Tests
         run: |
           godot --headless --script tests/RunTests.gd
 
-      - name: Export Godot Project (Linux Preset)
+      - name: Export Godot Project (Linux ARM64 Preset)
         run: |
-          mkdir -p build/linux
-          godot --headless --export-release "Linux" build/linux/lanternfall.x86_64
+          mkdir -p build/linux-arm64
+          godot --headless --export-release "Linux ARM64" build/linux-arm64/lanternfall.arm64
 
       - name: Build AppImage
         run: |
@@ -56,7 +52,7 @@ jobs:
           mkdir -p AppDir/usr/share/applications
           mkdir -p AppDir/usr/share/icons/hicolor/scalable/apps
           
-          cp build/linux/lanternfall.x86_64 AppDir/usr/bin/lanternfall
+          cp build/linux-arm64/lanternfall.arm64 AppDir/usr/bin/lanternfall
           chmod +x AppDir/usr/bin/lanternfall
           
           cat << 'EOF' > AppDir/lanternfall.desktop
@@ -71,21 +67,27 @@ jobs:
           if [ -f icon.svg ]; then
             cp icon.svg AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
           else
-            touch AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
+            cat << 'EOF' > AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
+          <svg xmlns="http://www.w3.org/2000/svg" width="128" height="128" viewBox="0 0 128 128">
+            <rect width="128" height="128" rx="24" fill="#20233a"/>
+            <path d="M64 14c4 24-19 29-19 52 0 13 8 22 19 22s19-9 19-22c0-9-5-16-11-22 1 13-5 16-8 17 7-23-1-35 0-47Z" fill="#f8b65d"/>
+            <path d="M64 57c-8 11-13 17-13 26a13 13 0 0 0 26 0c0-9-5-15-13-26Z" fill="#f0784b"/>
+          </svg>
+          EOF
           fi
           
           ln -s usr/share/icons/hicolor/scalable/apps/lanternfall.svg AppDir/lanternfall.svg
           ln -s usr/bin/lanternfall AppDir/AppRun
           
-          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-x86_64.AppImage
-          chmod +x appimagetool-x86_64.AppImage
-          ./appimagetool-x86_64.AppImage --appimage-extract-and-run AppDir Lanternfall-x86_64.AppImage
+          wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage
+          chmod +x appimagetool-aarch64.AppImage
+          ./appimagetool-aarch64.AppImage --appimage-extract-and-run AppDir Lanternfall-arm64.AppImage
           
           mkdir -p dist
-          mv Lanternfall-x86_64.AppImage dist/Lanternfall.AppImage
+          mv Lanternfall-arm64.AppImage dist/Lanternfall-arm64.AppImage
 
       - name: Upload Artifact
         uses: actions/upload-artifact@v4
         with:
-          name: lanternfall-appimage
-          path: dist/Lanternfall.AppImage
+          name: lanternfall-appimage-arm64
+          path: dist/Lanternfall-arm64.AppImage
