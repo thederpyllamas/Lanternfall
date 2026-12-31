@@ -29,9 +29,12 @@ jobs:
           chmod +x /usr/local/bin/godot
           
           mkdir -p ~/.local/share/godot/export_templates/${GODOT_VERSION}
-          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz
-          # The zip inside tpz extracts to templates/
-          mv templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}/ || mv * ~/.local/share/godot/export_templates/${GODOT_VERSION}/ 2>/dev/null || true
+          unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz -d ~/.local/share/godot/export_templates/${GODOT_VERSION}/
+          # Godot export templates zip contains files directly or in a templates subfolder; let's flatten if needed
+          if [ -d ~/.local/share/godot/export_templates/${GODOT_VERSION}/templates ]; then
+            mv ~/.local/share/godot/export_templates/${GODOT_VERSION}/templates/* ~/.local/share/godot/export_templates/${GODOT_VERSION}/
+            rmdir ~/.local/share/godot/export_templates/${GODOT_VERSION}/templates
+          fi
 
       - name: Run Headless Unit Tests
         run: |
