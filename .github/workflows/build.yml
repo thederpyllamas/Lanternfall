@@ -16,7 +16,7 @@ jobs:
       - name: Install Dependencies
         run: |
           sudo apt-get update
-          sudo apt-get install -y wget unzip libgl1 libglu1-mesa libxi6 libxcursor1 libxinerama1 libxrandr2 libglib2.0-0
+          sudo apt-get install -y wget unzip librsvg2-bin libgl1 libglu1-mesa libxi6 libxcursor1 libxinerama1 libxrandr2 libglib2.0-0
 
       - name: Download Godot & Export Templates
         run: |
@@ -50,12 +50,13 @@ jobs:
         run: |
           mkdir -p AppDir/usr/bin
           mkdir -p AppDir/usr/share/applications
+          mkdir -p AppDir/usr/share/metainfo
           mkdir -p AppDir/usr/share/icons/hicolor/scalable/apps
           
           cp build/linux-arm64/lanternfall.arm64 AppDir/usr/bin/lanternfall
           chmod +x AppDir/usr/bin/lanternfall
           
-          cat << 'EOF' > AppDir/lanternfall.desktop
+          cat << 'EOF' > AppDir/usr/share/applications/lanternfall.desktop
           [Desktop Entry]
           Name=Lanternfall
           Exec=lanternfall
@@ -63,6 +64,8 @@ jobs:
           Type=Application
           Categories=Game;
           EOF
+          ln -s usr/share/applications/lanternfall.desktop AppDir/lanternfall.desktop
+          cp packaging/io.github.thederpyllamas.lanternfall.metainfo.xml AppDir/usr/share/metainfo/
           
           if [ -f icon.svg ]; then
             cp icon.svg AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg
@@ -77,6 +80,7 @@ jobs:
           fi
           
           ln -s usr/share/icons/hicolor/scalable/apps/lanternfall.svg AppDir/lanternfall.svg
+          rsvg-convert -w 256 -h 256 AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg > AppDir/.DirIcon
           ln -s usr/bin/lanternfall AppDir/AppRun
           
           wget -q https://github.com/AppImage/appimagetool/releases/download/continuous/appimagetool-aarch64.AppImage

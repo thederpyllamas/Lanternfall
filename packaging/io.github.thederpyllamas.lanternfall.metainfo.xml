@@ -1,0 +1,15 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<component type="desktop-application">
+  <id>io.github.thederpyllamas.lanternfall</id>
+  <metadata_license>CC0-1.0</metadata_license>
+  <name>Lanternfall</name>
+  <summary>Defend against waves in a 2D tower defense game</summary>
+  <description>
+    <p>Lanternfall is a 2D tower defense game. Deploy defenders, manage resources, and hold the line against incoming waves.</p>
+  </description>
+  <launchable type="desktop-id">lanternfall.desktop</launchable>
+  <icon type="stock">lanternfall</icon>
+  <categories>
+    <category>Game</category>
+  </categories>
+</component>
