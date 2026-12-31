@@ -33,6 +33,11 @@ jobs:
           unzip -q Godot_v${GODOT_VERSION}_export_templates.tpz -d extracted_templates
           find extracted_templates -type f -exec mv {} ~/.local/share/godot/export_templates/${GODOT_VERSION}/ \;
           
+          # Map Godot 4 linux_optimized template to linux_release if needed
+          if [ -f ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_optimized.x86_64 ]; then
+            cp ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_optimized.x86_64 ~/.local/share/godot/export_templates/${GODOT_VERSION}/linux_release.x86_64
+          fi
+          
           echo "Export templates present:"
           ls -la ~/.local/share/godot/export_templates/${GODOT_VERSION}/
 
