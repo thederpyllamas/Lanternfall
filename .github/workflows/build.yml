@@ -56,7 +56,7 @@ jobs:
           cp build/linux-arm64/lanternfall.arm64 AppDir/usr/bin/lanternfall
           chmod +x AppDir/usr/bin/lanternfall
           
-          cat << 'EOF' > AppDir/usr/share/applications/lanternfall.desktop
+          cat << 'EOF' > AppDir/usr/share/applications/io.github.thederpyllamas.lanternfall.desktop
           [Desktop Entry]
           Name=Lanternfall
           Exec=lanternfall
@@ -64,8 +64,8 @@ jobs:
           Type=Application
           Categories=Game;
           EOF
-          ln -s usr/share/applications/lanternfall.desktop AppDir/lanternfall.desktop
-          cp packaging/io.github.thederpyllamas.lanternfall.metainfo.xml AppDir/usr/share/metainfo/
+          ln -s usr/share/applications/io.github.thederpyllamas.lanternfall.desktop AppDir/io.github.thederpyllamas.lanternfall.desktop
+          cp packaging/io.github.thederpyllamas.lanternfall.appdata.xml AppDir/usr/share/metainfo/
           
           if [ -f icon.svg ]; then
             cp icon.svg AppDir/usr/share/icons/hicolor/scalable/apps/lanternfall.svg

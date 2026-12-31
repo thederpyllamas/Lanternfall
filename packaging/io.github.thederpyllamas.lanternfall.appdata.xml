@@ -7,7 +7,7 @@
   <description>
     <p>Lanternfall is a 2D tower defense game. Deploy defenders, manage resources, and hold the line against incoming waves.</p>
   </description>
-  <launchable type="desktop-id">lanternfall.desktop</launchable>
+  <launchable type="desktop-id">io.github.thederpyllamas.lanternfall.desktop</launchable>
   <icon type="stock">lanternfall</icon>
   <categories>
     <category>Game</category>
