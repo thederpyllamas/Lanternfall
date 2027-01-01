@@ -8,6 +8,7 @@ const HeroRules = preload("res://scripts/core/HeroSystem.gd")
 const ModeRules = preload("res://scripts/core/ModeSystem.gd")
 const SaveRules = preload("res://scripts/core/SaveManager.gd")
 const MasteryRules = preload("res://scripts/core/MasteryManager.gd")
+const AchievementRules = preload("res://scripts/core/AchievementManager.gd")
 const GameState = preload("res://scripts/core/GameManager.gd")
 const MODES = ["Front", "Rear", "Closest", "Toughest"]
 const KEEPER_ORDER = ["slinger", "bellringer", "kiln", "harpooner", "beekeeper", "lamplighter", "miller", "stormcaller"]
@@ -80,7 +81,9 @@ var auto_rotate = true
 var sound_enabled = true
 var profile = {}
 var mastery_manager
+var achievement_manager
 var mastery_bonuses = {}
+var achievement_selected_id = "first_victory"
 var tutorial_active = false
 var tutorial_step = 0
 var run_rewarded = false
@@ -105,6 +108,8 @@ func _ready() -> void:
 	game.save_data = profile
 	mastery_manager = MasteryRules.new()
 	mastery_manager.load_progress(profile)
+	achievement_manager = AchievementRules.new()
+	achievement_manager.load_progress(profile)
 	mastery_bonuses = mastery_manager.get_bonuses()
 	var progression: Dictionary = profile.get("progression", {})
 	selected_hero_id = str(progression.get("selected_hero", "wren"))
@@ -145,6 +150,8 @@ func _ready() -> void:
 	game.game_over.connect(_finish)
 	Input.emulate_mouse_from_touch = true
 	_refresh_wave_preview()
+	if _sync_legacy_achievements():
+		_persist_profile()
 	queue_redraw()
 
 func _selected_mode_config() -> Dictionary:
@@ -244,6 +251,8 @@ func _persist_profile() -> void:
 	var mastery_data: Dictionary = mastery_manager.save_progress()
 	profile["embers"] = int(mastery_data.get("embers", mastery_manager.embers))
 	profile["knowledge"] = mastery_data.get("knowledge", {"unlocked": []})
+	if achievement_manager != null:
+		profile["achievements"] = achievement_manager.save_progress()
 	SaveRules.save_game(profile)
 	game.save_data = profile
 
@@ -262,8 +271,79 @@ func _record_enemy_encounter(enemy_id: String) -> void:
 			listed_entries.append(enemy_id)
 		progression["field_guide"] = listed_entries
 		profile["progression"] = progression
+	_update_field_guide_achievement()
 	if mastery_manager != null:
 		_persist_profile()
+
+func _unlock_achievement(achievement_id: String) -> bool:
+	if achievement_manager == null:
+		return false
+	var reward = achievement_manager.unlock(achievement_id)
+	if reward <= 0:
+		return false
+	if mastery_manager != null:
+		mastery_manager.earn_embers(reward)
+	var achievement = achievement_manager.get_definition(achievement_id)
+	var achievement_name = str(achievement.get("name", "Achievement"))
+	banner = "Achievement unlocked: %s  •  +%d Embers" % [achievement_name, reward]
+	if ui_screen == "achievements":
+		screen_notice = "%s unlocked! +%d Embers" % [achievement_name, reward]
+	return true
+
+func _update_field_guide_achievement() -> bool:
+	if achievement_manager == null:
+		return false
+	var expected_ids: Array = achievement_manager.catalog.get("field_guide_enemy_ids", [])
+	if expected_ids.is_empty():
+		return false
+	for enemy_id in expected_ids:
+		if not discovered_enemies.has(str(enemy_id)):
+			return false
+	return _unlock_achievement("field_guide_complete")
+
+func _has_complete_map_medals(progression: Dictionary) -> bool:
+	var records_value = progression.get("map_records", {})
+	if not records_value is Dictionary:
+		return false
+	for record_value in records_value.values():
+		if not record_value is Dictionary:
+			continue
+		var medals_value = record_value.get("medals", {})
+		if not medals_value is Dictionary:
+			continue
+		var all_earned = true
+		for medal_id in RECORD_MEDAL_ORDER:
+			if not bool(medals_value.get(medal_id, false)):
+				all_earned = false
+				break
+		if all_earned:
+			return true
+	return false
+
+func _sync_legacy_achievements() -> bool:
+	if achievement_manager == null:
+		return false
+	var changed = false
+	var unlocks_value = profile.get("unlocks", {})
+	if unlocks_value is Dictionary:
+		for unlock_key in unlocks_value:
+			if not bool(unlocks_value[unlock_key]):
+				continue
+			changed = _unlock_achievement("first_victory") or changed
+			if str(unlock_key).ends_with(":hard_chimps"):
+				changed = _unlock_achievement("chimps_clear") or changed
+	var progression_value = profile.get("progression", {})
+	var progression: Dictionary = progression_value if progression_value is Dictionary else {}
+	if _has_complete_map_medals(progression):
+		changed = _unlock_achievement("all_map_medals") or changed
+	var guide_value = progression.get("field_guide", [])
+	if guide_value is Array:
+		for enemy_value in guide_value:
+			var enemy_id = str(enemy_value)
+			if enemy_catalog.has(enemy_id) and not discovered_enemies.has(enemy_id):
+				discovered_enemies.append(enemy_id)
+		changed = _update_field_guide_achievement() or changed
+	return changed
 
 func _merge_map_record(progression: Dictionary, map_id: String, mode_id: String, round_reached: int) -> void:
 	if map_id.is_empty() or mode_id.is_empty() or round_reached <= 0:
@@ -296,6 +376,8 @@ func _record_run_result(round_reached: int) -> void:
 	var progression: Dictionary = progression_value.duplicate(true) if progression_value is Dictionary else {}
 	_merge_map_record(progression, run_map_id, mode_id, round_reached)
 	profile["progression"] = progression
+	if _has_complete_map_medals(progression):
+		_unlock_achievement("all_map_medals")
 
 func _saved_run_data() -> Dictionary:
 	if profile.is_empty():
@@ -668,6 +750,9 @@ func _finish(won: bool) -> void:
 		var unlocks: Dictionary = profile.get("unlocks", {}).duplicate(true)
 		unlocks["%s:%s" % [run_map_id, str(game.mode_id)]] = true
 		profile["unlocks"] = unlocks
+		_unlock_achievement("first_victory")
+		if str(game.mode_id) == "hard_chimps":
+			_unlock_achievement("chimps_clear")
 	_clear_saved_run()
 	_record_run_result(int(game.current_wave))
 	_persist_profile()
@@ -1386,6 +1471,14 @@ func _activate_hero_skill(hero: Dictionary) -> bool:
 	placed["skill_flash_timer"] = 0.55
 	placed["skill_flash_radius"] = float(skill.get("flash_radius", 0.0))
 	banner = "%s used %s!" % [str(placed.name), skill_name]
+	if achievement_manager != null:
+		var skill_reward = achievement_manager.record_hero_skill_used(str(placed.hero_id))
+		if skill_reward > 0:
+			if mastery_manager != null:
+				mastery_manager.earn_embers(skill_reward)
+			screen_notice = "Achievement unlocked: Hero Mastery  •  +%d Embers" % skill_reward
+		if game != null and not profile.is_empty():
+			_persist_profile()
 	if not battery_saver and sound_enabled:
 		_play_sfx(float(skill.get("sfx_frequency", 700.0)))
 	queue_redraw()
@@ -1603,6 +1696,9 @@ func _merge_paragon() -> void:
 	towers.append(paragon)
 	selected = paragon
 	banner = "%s forged" % paragon_name
+	_unlock_achievement("paragon_forged")
+	if game != null and not profile.is_empty():
+		_persist_profile()
 	queue_redraw()
 
 func _sell_selected() -> void:
@@ -1751,6 +1847,9 @@ func _handle_map_select_input(point: Vector2) -> void:
 	if ui_screen == "records":
 		_handle_records_input(point)
 		return
+	if ui_screen == "achievements":
+		_handle_achievements_input(point)
+		return
 	if _touch_rect(Rect2(18, 966, 394, 70)).has_point(point):
 		selected_mode_index = (selected_mode_index + 1) % mode_list.size()
 		var mode_for_controls = _selected_mode_config()
@@ -1779,18 +1878,21 @@ func _handle_map_select_input(point: Vector2) -> void:
 			map_for_start = str(mode_for_start.get("map_id", "mill_road"))
 		_start_run(mode_for_start, map_for_start, true)
 		return
-	if _touch_rect(Rect2(14, 1150, 168, 72)).has_point(point):
+	if _touch_rect(Rect2(14, 1150, 132, 72)).has_point(point):
 		_open_guide()
 		return
-	if _touch_rect(Rect2(190, 1150, 168, 72)).has_point(point):
+	if _touch_rect(Rect2(154, 1150, 132, 72)).has_point(point):
 		_open_records()
 		return
-	if _touch_rect(Rect2(366, 1150, 168, 72)).has_point(point):
+	if _touch_rect(Rect2(294, 1150, 132, 72)).has_point(point):
+		_open_achievements()
+		return
+	if _touch_rect(Rect2(434, 1150, 132, 72)).has_point(point):
 		ui_screen = "knowledge"
 		screen_notice = ""
 		queue_redraw()
 		return
-	if _touch_rect(Rect2(542, 1150, 164, 72)).has_point(point):
+	if _touch_rect(Rect2(574, 1150, 132, 72)).has_point(point):
 		ui_screen = "settings"
 		screen_notice = ""
 		queue_redraw()
@@ -1804,6 +1906,33 @@ func _handle_map_select_input(point: Vector2) -> void:
 				_persist_profile()
 			queue_redraw()
 			return
+
+func _open_achievements() -> void:
+	ui_screen = "achievements"
+	screen_notice = ""
+	if achievement_manager != null:
+		var ids = achievement_manager.get_ids()
+		if not ids.is_empty() and not ids.has(achievement_selected_id):
+			achievement_selected_id = str(ids[0])
+	queue_redraw()
+
+func _handle_achievements_input(point: Vector2) -> void:
+	if _touch_rect(Rect2(24, 1172, 672, 72)).has_point(point):
+		ui_screen = "maps"
+		screen_notice = ""
+		queue_redraw()
+		return
+	if achievement_manager == null:
+		return
+	var groups = achievement_manager.get_groups()
+	for group_index in range(groups.size()):
+		var group: Dictionary = groups[group_index]
+		var entries = group.get("achievements", [])
+		for achievement_index in range(entries.size()):
+			if _touch_rect(_achievement_card_rect(group_index, achievement_index)).has_point(point):
+				achievement_selected_id = str(entries[achievement_index].get("id", ""))
+				queue_redraw()
+				return
 
 func _open_guide() -> void:
 	ui_screen = "guide"
@@ -1867,6 +1996,163 @@ func _open_records() -> void:
 	screen_notice = ""
 	records_filter = "all"
 	queue_redraw()
+
+func _achievement_progress_data(achievement_id: String) -> Dictionary:
+	var current = 0
+	var total = 1
+	match achievement_id:
+		"first_victory":
+			var unlocks_value = profile.get("unlocks", {})
+			if unlocks_value is Dictionary:
+				for unlock_value in unlocks_value.values():
+					if bool(unlock_value):
+						current = 1
+						break
+		"all_map_medals":
+			var progression_value = profile.get("progression", {})
+			var progression: Dictionary = progression_value if progression_value is Dictionary else {}
+			var records_value = progression.get("map_records", {})
+			if records_value is Dictionary:
+				for record_value in records_value.values():
+					if not record_value is Dictionary:
+						continue
+					var medals_value = record_value.get("medals", {})
+					if not medals_value is Dictionary:
+						continue
+					var map_medals = 0
+					for medal_id in RECORD_MEDAL_ORDER:
+						if bool(medals_value.get(medal_id, false)):
+							map_medals += 1
+					current = maxi(current, map_medals)
+					if map_medals == RECORD_MEDAL_ORDER.size():
+						break
+			total = RECORD_MEDAL_ORDER.size()
+		"paragon_forged":
+			current = 1 if achievement_manager.is_unlocked(achievement_id) else 0
+		"chimps_clear":
+			var chimps_unlocks_value = profile.get("unlocks", {})
+			if chimps_unlocks_value is Dictionary:
+				for unlock_key in chimps_unlocks_value:
+					if bool(chimps_unlocks_value[unlock_key]) and str(unlock_key).ends_with(":hard_chimps"):
+						current = 1
+						break
+		"field_guide_complete":
+			var expected_ids: Array = achievement_manager.catalog.get("field_guide_enemy_ids", [])
+			total = expected_ids.size()
+			for enemy_id in expected_ids:
+				if discovered_enemies.has(str(enemy_id)):
+					current += 1
+		"all_hero_skills":
+			var hero_ids: Array = achievement_manager.catalog.get("hero_skill_ids", [])
+			total = hero_ids.size()
+			current = achievement_manager.used_hero_skills.size()
+	if achievement_manager.is_unlocked(achievement_id):
+		current = total
+	return {"current": mini(current, total), "total": total, "complete": current >= total, "label": "%d / %d" % [mini(current, total), total]}
+
+func _achievement_group_top(group_index: int) -> float:
+	return 118.0 + float(group_index) * 194.0
+
+func _achievement_card_rect(group_index: int, achievement_index: int) -> Rect2:
+	var column = achievement_index % 2
+	var row = int(achievement_index / 2)
+	return Rect2(18.0 + float(column) * 352.0, _achievement_group_top(group_index) + 28.0 + float(row) * 82.0, 332.0, 76.0)
+
+func _achievement_group_color(group_index: int) -> Color:
+	var colors = [Color("e9a66f"), Color("8dc8ee"), Color("c3a7ff")]
+	return colors[clampi(group_index, 0, colors.size() - 1)]
+
+func _draw_achievement_badge(center: Vector2, radius: float, unlocked: bool, accent: Color) -> void:
+	var badge_color = GOLD if unlocked else Color("687587")
+	draw_circle(center, radius, Color("1d293c"))
+	draw_circle(center, radius - 3.0, accent.darkened(0.48) if unlocked else Color("354255"))
+	draw_arc(center, radius - 2.0, 0.0, TAU, 32, badge_color, 2.0)
+	if unlocked:
+		var star_points = PackedVector2Array()
+		for vertex in range(10):
+			var star_angle = float(vertex) * TAU / 10.0 - PI / 2.0
+			var star_radius = radius * (0.58 if vertex % 2 == 0 else 0.28)
+			star_points.append(center + Vector2(cos(star_angle), sin(star_angle)) * star_radius)
+		draw_colored_polygon(star_points, badge_color)
+	else:
+		var body = Rect2(center + Vector2(-radius * 0.34, -radius * 0.02), Vector2(radius * 0.68, radius * 0.5))
+		draw_rect(body, badge_color)
+		draw_arc(center + Vector2(0, -radius * 0.05), radius * 0.22, PI, TAU, 16, badge_color, 2.5)
+
+func _draw_achievements_screen() -> void:
+	draw_rect(Rect2(0, 0, 720, 1280), INK)
+	draw_rect(Rect2(0, 0, 720, 100), PANEL)
+	_draw_text(Vector2(24, 43), "ACHIEVEMENTS", 27, GOLD)
+	var achievement_ids = achievement_manager.get_ids() if achievement_manager != null else []
+	var unlocked_count = 0
+	if achievement_manager != null:
+		for achievement_id in achievement_ids:
+			if achievement_manager.is_unlocked(str(achievement_id)):
+				unlocked_count += 1
+	_draw_text(Vector2(24, 78), "%d / %d unlocked  •  %d Embers" % [unlocked_count, achievement_ids.size(), mastery_manager.embers], 14, MINT)
+	if achievement_manager == null:
+		_draw_button(Rect2(24, 1172, 672, 72), "BACK TO MAP SELECT", 17)
+		return
+	var groups = achievement_manager.get_groups()
+	for group_index in range(groups.size()):
+		var group: Dictionary = groups[group_index]
+		var group_top = _achievement_group_top(group_index)
+		var entries: Array = group.get("achievements", [])
+		var group_unlocked = 0
+		for entry_value in entries:
+			if entry_value is Dictionary and achievement_manager.is_unlocked(str(entry_value.get("id", ""))):
+				group_unlocked += 1
+		_draw_text(Vector2(18, group_top + 18), str(group.get("name", "ACHIEVEMENTS")), 14, _achievement_group_color(group_index))
+		_draw_text(Vector2(638, group_top + 18), "%d/%d" % [group_unlocked, entries.size()], 11, MINT)
+		for achievement_index in range(entries.size()):
+			var achievement: Dictionary = entries[achievement_index]
+			var achievement_id = str(achievement.get("id", ""))
+			var card_unlocked = achievement_manager.is_unlocked(achievement_id)
+			var card = _achievement_card_rect(group_index, achievement_index)
+			var card_accent = _achievement_group_color(group_index)
+			draw_rect(card, Color("30415a") if achievement_selected_id == achievement_id else Color("26344b"))
+			draw_rect(card, GOLD if achievement_selected_id == achievement_id else (card_accent if card_unlocked else Color("526177")), false, 2.0 if achievement_selected_id == achievement_id else 1.4)
+			_draw_achievement_badge(card.position + Vector2(39, 38), 24.0, card_unlocked, card_accent)
+			_draw_text(card.position + Vector2(76, 23), str(achievement.get("name", "Achievement")), 13, PAPER if card_unlocked else Color("b0bac7"))
+			_draw_wrapped_text(card.position + Vector2(76, 43), str(achievement.get("description", "")), 9, Color("c4ced9"), 242.0, 2)
+			var card_progress = _achievement_progress_data(achievement_id)
+			var status_text = "UNLOCKED" if card_unlocked else "%s  •  %d EMBERS" % [str(card_progress.get("label", "0 / 1")), int(achievement.get("reward", 0))]
+			_draw_text(card.position + Vector2(76, 70), status_text, 9, MINT if card_unlocked else Color("9ba7b5"))
+	var selected = achievement_manager.get_definition(achievement_selected_id)
+	if selected.is_empty():
+		selected = achievement_manager.get_definition(str(achievement_ids[0])) if not achievement_ids.is_empty() else {}
+	if not selected.is_empty():
+		var selected_id = str(selected.get("id", ""))
+		var category_index = 0
+		for group_index in range(groups.size()):
+			var selected_group_entries: Array = groups[group_index].get("achievements", [])
+			for entry_value in selected_group_entries:
+				if str(entry_value.get("id", "")) == selected_id:
+					category_index = group_index
+					break
+		var detail_unlocked = achievement_manager.is_unlocked(selected_id)
+		var detail_accent = _achievement_group_color(category_index)
+		var detail = Rect2(18, 712, 684, 438)
+		draw_rect(detail, Color("26344b"))
+		draw_rect(detail, detail_accent, false, 2.0)
+		draw_rect(Rect2(detail.position, Vector2(detail.size.x, 7)), detail_accent)
+		_draw_text(Vector2(38, 744), "SELECTED BADGE", 11, GOLD)
+		_draw_achievement_badge(Vector2(82, 790), 31.0, detail_unlocked, detail_accent)
+		_draw_text(Vector2(132, 775), str(selected.get("name", "Achievement")), 21, PAPER)
+		_draw_text(Vector2(132, 801), "%s  •  %s" % [str(groups[category_index].get("name", "")), "UNLOCKED" if detail_unlocked else "LOCKED"], 12, MINT if detail_unlocked else Color("9ba7b5"))
+		_draw_wrapped_text(Vector2(42, 846), str(selected.get("description", "")), 14, PAPER, 630.0, 2)
+		var detail_progress = _achievement_progress_data(selected_id)
+		_draw_text(Vector2(42, 920), "PROGRESS  •  %s" % str(detail_progress.get("label", "0 / 1")), 14, GOLD)
+		var progress_rect = Rect2(42, 936, 636, 12)
+		draw_rect(progress_rect, Color("182437"))
+		var progress_ratio = float(detail_progress.get("current", 0)) / maxf(1.0, float(detail_progress.get("total", 1)))
+		if progress_ratio > 0.0:
+			draw_rect(Rect2(progress_rect.position, Vector2(progress_rect.size.x * clampf(progress_ratio, 0.0, 1.0), progress_rect.size.y)), MINT if detail_unlocked else detail_accent)
+		_draw_text(Vector2(42, 989), "REQUIREMENT", 11, GOLD)
+		_draw_wrapped_text(Vector2(42, 1014), str(selected.get("requirement", "Complete the achievement objective.")), 13, PAPER, 630.0, 2)
+		var reward_text = "REWARD CLAIMED  •  +%d EMBERS" % int(selected.get("reward", 0)) if detail_unlocked else "REWARD  •  +%d EMBERS" % int(selected.get("reward", 0))
+		_draw_button(Rect2(42, 1090, 636, 44), reward_text, 14)
+	_draw_button(Rect2(24, 1172, 672, 72), "BACK TO MAP SELECT", 17)
 
 func _records_filter_rect(index: int) -> Rect2:
 	return Rect2(30, 434 + index * 88, 200, 72)
@@ -2031,6 +2317,9 @@ func _draw_map_select() -> void:
 	if ui_screen == "records":
 		_draw_records_screen()
 		return
+	if ui_screen == "achievements":
+		_draw_achievements_screen()
+		return
 	draw_rect(Rect2(0, 0, 720, 1280), INK)
 	draw_rect(Rect2(0, 0, 720, 126), PANEL)
 	_draw_text(Vector2(24, 45), "CHOOSE YOUR ROUTE", 28, GOLD)
@@ -2082,10 +2371,11 @@ func _draw_map_select() -> void:
 		_draw_button(Rect2(370, 1054, 326, 72), "RESUME  •  %s  •  R%d" % [str(saved_map.get("name", "RUN")).to_upper(), int(saved_run.get("round", 0)) + 1], 13)
 	else:
 		_draw_button(Rect2(24, 1054, 672, 72), "START  •  %s" % str(selected_map.get("name", "MILL ROAD")).to_upper(), 19)
-	_draw_button(Rect2(14, 1150, 168, 72), "GUIDE  •  %d/10" % discovered_enemies.size(), 13)
-	_draw_button(Rect2(190, 1150, 168, 72), "RECORDS", 14)
-	_draw_button(Rect2(366, 1150, 168, 72), "KNOWLEDGE  •  %d" % mastery_manager.embers, 13)
-	_draw_button(Rect2(542, 1150, 164, 72), "SETTINGS", 15)
+	_draw_button(Rect2(14, 1150, 132, 72), "GUIDE  %d/10" % discovered_enemies.size(), 12)
+	_draw_button(Rect2(154, 1150, 132, 72), "RECORDS", 12)
+	_draw_button(Rect2(294, 1150, 132, 72), "BADGES", 13)
+	_draw_button(Rect2(434, 1150, 132, 72), "KNOWLEDGE", 11)
+	_draw_button(Rect2(574, 1150, 132, 72), "SETTINGS", 12)
 
 func _draw_guide_card(card: Rect2, enemy_id: String, is_boss: bool) -> void:
 	var stats: Dictionary = enemy_catalog.get(enemy_id, {})

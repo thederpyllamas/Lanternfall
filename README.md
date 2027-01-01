@@ -1,6 +1,6 @@
 # Lanternfall
 
-Lanternfall is a mobile-first 2D tower-defense game built in Godot 4 with the OpenGL Compatibility renderer. It has six original maps, eight keepers, three heroes, four Knowledge trees, authored rounds through round 100, escalating bosses, Endless scaling, and a date-seeded daily run.
+Lanternfall is a native Linux ARM64 2D tower-defense game built in Godot 4 with the OpenGL Compatibility renderer and packaged as an AppImage by GitHub Actions. It has six original maps, eight keepers, three heroes, four Knowledge trees, authored rounds through round 100, escalating bosses, Endless scaling, and a date-seeded daily run.
 
 ## Run locally
 
@@ -30,6 +30,7 @@ The GitHub Actions workflow runs the unit tests, exports the Linux ARM64 build, 
 - **Saving:** JSON at `user://lanternfall_save.json`, with schema migration, a previous-save backup, and recovery when the primary file is unreadable.
 - **Enemy Field Guide:** Reachable from map selection, with separate Enemies and Bosses card grids and a detail panel for base stats, stealth, behavior, and abilities. Entries unlock when that enemy first appears in a run and persist in the save file.
 - **Map Records:** Reachable from map selection, with map artwork, Bronze/Silver/Gold completion medals for reaching rounds 25, 50, and 100, and per-mode best-round records that keep Daily Seed runs separate from standard runs.
+- **Achievements:** Reachable from map selection, with Combat, Collection, and Mastery badge groups, progress details, one-time Ember rewards, and milestones for victories, map medals, Paragons, CHIMPS, the Field Guide, and hero active skills.
 - **Safe-point resume:** Each cleared round saves the map, mode, coins, lives, round, keeper placement and upgrade paths, hero level and XP, active skill cooldowns, and Knowledge allowances. A Resume Run control on map selection restores the next round; the snapshot is replaced on later clears and removed when a run ends, restarts, or a new run starts.
 - **Next-round preview:** The gameplay HUD includes a compact upcoming-round panel listing enemy counts and boss escorts with the field-guide silhouettes and colors, highlighting boss rounds, summarizing freeplay beyond round 100, and staying inside the header so lanes and buildable ground remain clear.
 - **Settings:** 30/60 FPS cap, Battery Saver (30 FPS, reduced effects, no combat sound effects), screen auto-rotation on mobile, and synthesized music/sound playback.
@@ -42,4 +43,4 @@ Run the headless suite from the project root:
 godot --headless --script tests/RunTests.gd
 ```
 
-The suite covers combat math, all keeper paths and crosspaths, round and boss data, the Boss Rush ladder, six map layouts and build capacity, mode income rules, Daily Seed determinism, hero passives and active skills, Knowledge, save migration, touch-target sizes, shadow-lane coverage, Splitter child scaling, Enemy Field Guide discovery data, per-map/per-mode records and medals, safe-point resume snapshots, next-round preview states, and a 500-enemy/60-keeper simulation budget.
+The suite covers combat math, all keeper paths and crosspaths, round and boss data, the Boss Rush ladder, six map layouts and build capacity, mode income rules, Daily Seed determinism, hero passives and active skills, Knowledge, save migration, achievement unlocks and one-time Ember rewards, touch-target sizes, shadow-lane coverage, Splitter child scaling, Enemy Field Guide discovery data, per-map/per-mode records and medals, safe-point resume snapshots, next-round preview states, and a 500-enemy/60-keeper simulation budget.

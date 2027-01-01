@@ -10,6 +10,7 @@ const HeroSystem = preload("res://scripts/core/HeroSystem.gd")
 const ModeSystem = preload("res://scripts/core/ModeSystem.gd")
 const GameManagerScript = preload("res://scripts/core/GameManager.gd")
 const MasteryManager = preload("res://scripts/core/MasteryManager.gd")
+const AchievementManager = preload("res://scripts/core/AchievementManager.gd")
 const SaveManager = preload("res://scripts/core/SaveManager.gd")
 const LanternfallGame = preload("res://scripts/MillRoad.gd")
 
@@ -21,6 +22,10 @@ func _make_skill_runner(hero_catalog_value: Dictionary, enemy_catalog_value: Dic
 	runner.hero_catalog = hero_catalog_value
 	runner.enemy_catalog = enemy_catalog_value
 	runner.profile = {"progression": {}}
+	runner.mastery_manager = MasteryManager.new()
+	runner.mastery_manager.load_progress(runner.profile)
+	runner.achievement_manager = AchievementManager.new()
+	runner.achievement_manager.load_progress(runner.profile)
 	runner.mastery_bonuses = {}
 	runner.battery_saver = true
 	runner.sound_enabled = false
@@ -546,6 +551,7 @@ func _initialize() -> void:
 		wren_runner._spawn_foe({"enemy_type": "husk", "health_multiplier": 100.0, "speed_multiplier": 0.0}, float(target_distance), 0)
 	var wren_start_hp = [float(wren_runner.foes[0].hp), float(wren_runner.foes[1].hp)]
 	active_skill_valid = active_skill_valid and wren_runner._activate_hero_skill(skill_wren)
+	active_skill_valid = active_skill_valid and wren_runner.achievement_manager.used_hero_skills.has("wren")
 	active_skill_valid = active_skill_valid and float(wren_runner.foes[0].hp) < wren_start_hp[0] and float(wren_runner.foes[1].hp) < wren_start_hp[1]
 	active_skill_valid = active_skill_valid and float(skill_wren.skill_cooldown_remaining) > 0.0 and float(skill_wren.skill_flash_timer) > 0.0
 	active_skill_valid = active_skill_valid and wren_runner.banner.contains("Flare Volley")
@@ -578,6 +584,7 @@ func _initialize() -> void:
 		bram_runner._spawn_foe({"enemy_type": "husk", "health_multiplier": 100.0, "speed_multiplier": 0.0}, float(target_distance), 0)
 	var bram_start_hp = [float(bram_runner.foes[0].hp), float(bram_runner.foes[1].hp)]
 	active_skill_valid = active_skill_valid and bram_runner._activate_hero_skill(skill_bram)
+	active_skill_valid = active_skill_valid and bram_runner.achievement_manager.used_hero_skills.has("bram")
 	for stun_index in range(bram_runner.foes.size()):
 		var stunned_foe: Dictionary = bram_runner.foes[stun_index]
 		active_skill_valid = active_skill_valid and float(stunned_foe.hp) < bram_start_hp[stun_index]
@@ -592,6 +599,7 @@ func _initialize() -> void:
 	ysolde_runner._spawn_foe({"enemy_type": "husk", "health_multiplier": 100.0, "speed_multiplier": 0.0}, 4000.0, 0)
 	var ysolde_start_hp = float(ysolde_runner.foes[0].hp)
 	active_skill_valid = active_skill_valid and ysolde_runner._activate_hero_skill(skill_ysolde)
+	active_skill_valid = active_skill_valid and ysolde_runner.achievement_manager.used_hero_skills.has("ysolde")
 	active_skill_valid = active_skill_valid and float(ysolde_runner.foes[0].hp) < ysolde_start_hp
 	active_skill_valid = active_skill_valid and float(ysolde_runner.foes[0].slow_factor) <= 0.0 and float(ysolde_runner.foes[0].slow_timer) > 0.0
 	active_skill_valid = active_skill_valid and float(skill_ysolde.skill_cooldown_remaining) > 0.0
@@ -834,6 +842,103 @@ func _initialize() -> void:
 		passed += 1
 	else:
 		print("FAILED: TestNextWavePreview")
+		failed += 1
+
+	# Test 23: Achievement definitions, one-time rewards, and durable progress normalization
+	var achievement_rules = AchievementManager.new()
+	var achievement_groups = achievement_rules.get_groups()
+	var achievement_data_valid = achievement_rules.get_ids().size() == 6 and achievement_groups.size() == 3
+	achievement_data_valid = achievement_data_valid and str(achievement_groups[0].get("name", "")) == "COMBAT"
+	achievement_data_valid = achievement_data_valid and str(achievement_groups[1].get("name", "")) == "COLLECTION"
+	achievement_data_valid = achievement_data_valid and str(achievement_groups[2].get("name", "")) == "MASTERY"
+	var reward_rules = AchievementManager.new()
+	var first_achievement_reward = reward_rules.unlock("first_victory")
+	var duplicate_achievement_reward = reward_rules.unlock("first_victory")
+	achievement_data_valid = achievement_data_valid and first_achievement_reward == 30 and duplicate_achievement_reward == 0
+	achievement_data_valid = achievement_data_valid and reward_rules.record_hero_skill_used("wren") == 0
+	achievement_data_valid = achievement_data_valid and reward_rules.record_hero_skill_used("bram") == 0
+	achievement_data_valid = achievement_data_valid and reward_rules.record_hero_skill_used("ysolde") == 60
+	achievement_data_valid = achievement_data_valid and reward_rules.record_hero_skill_used("ysolde") == 0
+	var saved_achievement_rules = AchievementManager.new()
+	saved_achievement_rules.load_progress({"achievements": reward_rules.save_progress()})
+	achievement_data_valid = achievement_data_valid and saved_achievement_rules.is_unlocked("all_hero_skills")
+	achievement_data_valid = achievement_data_valid and saved_achievement_rules.used_hero_skills.size() == 3
+	var normalized_achievement_save = SaveManager._normalize({"achievements": {"unlocked": ["first_victory", "first_victory"], "used_hero_skills": ["wren", "wren"]}})
+	achievement_data_valid = achievement_data_valid and normalized_achievement_save.get("achievements", {}).get("unlocked", []).size() == 1
+	achievement_data_valid = achievement_data_valid and normalized_achievement_save.get("achievements", {}).get("used_hero_skills", []).size() == 1
+	if achievement_data_valid:
+		print("PASSED: TestAchievementDefinitionsAndPersistence")
+		passed += 1
+	else:
+		print("FAILED: TestAchievementDefinitionsAndPersistence")
+		failed += 1
+
+	# Test 24: Victory, CHIMPS, medal, guide, Paragon, and map-select achievement hooks
+	var achievement_hooks_valid = true
+	var finish_runner = _make_skill_runner(hero_catalog, enemy_data)
+	finish_runner.game.configure_mode(ModeSystem.get_mode("hard_chimps"))
+	finish_runner.game.current_wave = 10
+	finish_runner.run_map_id = "mill_road"
+	finish_runner._finish(true)
+	achievement_hooks_valid = achievement_hooks_valid and finish_runner.achievement_manager.is_unlocked("first_victory")
+	achievement_hooks_valid = achievement_hooks_valid and finish_runner.achievement_manager.is_unlocked("chimps_clear")
+	achievement_hooks_valid = achievement_hooks_valid and finish_runner.mastery_manager.embers == 130
+	finish_runner.game.free()
+	finish_runner.free()
+
+	var medal_runner = _make_skill_runner(hero_catalog, enemy_data)
+	medal_runner.profile["progression"] = {"map_records": {
+		"mill_road": {"medals": {"bronze": true, "silver": true, "gold": false}},
+		"meadow_glade": {"medals": {"bronze": false, "silver": false, "gold": true}}
+	}}
+	achievement_hooks_valid = achievement_hooks_valid and not medal_runner._has_complete_map_medals(medal_runner.profile["progression"])
+	medal_runner.profile["progression"] = {"map_records": {}}
+	medal_runner.run_map_id = "mill_road"
+	medal_runner._record_run_result(100)
+	achievement_hooks_valid = achievement_hooks_valid and medal_runner.achievement_manager.is_unlocked("all_map_medals")
+	achievement_hooks_valid = achievement_hooks_valid and medal_runner.mastery_manager.embers == 60
+	medal_runner.game.free()
+	medal_runner.free()
+
+	var guide_achievement_runner = _make_skill_runner(hero_catalog, enemy_data)
+	for guide_achievement_enemy_id in ["mote", "skitter", "husk", "shade", "splitter", "mender", "stone_colossus", "shadow_shifter", "gale_warden", "void_reaver"]:
+		guide_achievement_runner._record_enemy_encounter(str(guide_achievement_enemy_id))
+	achievement_hooks_valid = achievement_hooks_valid and guide_achievement_runner.achievement_manager.is_unlocked("field_guide_complete")
+	achievement_hooks_valid = achievement_hooks_valid and guide_achievement_runner.mastery_manager.embers == 60
+	guide_achievement_runner.game.free()
+	guide_achievement_runner.free()
+
+	var paragon_achievement_runner = _make_skill_runner(hero_catalog, enemy_data)
+	paragon_achievement_runner.keeper_catalog = keeper_catalog
+	paragon_achievement_runner.towers = [
+		{"uid": 1, "type": "slinger", "name": "Slinger", "p": Vector2(100, 100), "path_levels": [5, 0, 0], "spent": 15000, "pops": 250, "is_paragon": false},
+		{"uid": 2, "type": "slinger", "name": "Slinger", "p": Vector2(200, 100), "path_levels": [0, 5, 0], "spent": 15000, "pops": 250, "is_paragon": false},
+		{"uid": 3, "type": "slinger", "name": "Slinger", "p": Vector2(300, 100), "path_levels": [0, 0, 5], "spent": 15000, "pops": 250, "is_paragon": false}
+	]
+	paragon_achievement_runner.selected = paragon_achievement_runner.towers[0]
+	paragon_achievement_runner._merge_paragon()
+	achievement_hooks_valid = achievement_hooks_valid and paragon_achievement_runner.achievement_manager.is_unlocked("paragon_forged")
+	achievement_hooks_valid = achievement_hooks_valid and paragon_achievement_runner.towers.size() == 1 and bool(paragon_achievement_runner.towers[0].get("is_paragon", false))
+	achievement_hooks_valid = achievement_hooks_valid and paragon_achievement_runner.mastery_manager.embers == 50
+	paragon_achievement_runner.game.free()
+	paragon_achievement_runner.free()
+
+	var achievement_navigation_runner = LanternfallGame.new()
+	achievement_navigation_runner.achievement_manager = AchievementManager.new()
+	achievement_navigation_runner.profile = {"progression": {}}
+	achievement_navigation_runner.show_map_select = true
+	achievement_navigation_runner._handle_map_select_input(Vector2(360, 1180))
+	achievement_hooks_valid = achievement_hooks_valid and achievement_navigation_runner.ui_screen == "achievements"
+	achievement_navigation_runner._handle_achievements_input(Vector2(500, 180))
+	achievement_hooks_valid = achievement_hooks_valid and achievement_navigation_runner.achievement_selected_id == "paragon_forged"
+	achievement_navigation_runner._handle_achievements_input(Vector2(360, 1208))
+	achievement_hooks_valid = achievement_hooks_valid and achievement_navigation_runner.ui_screen == "maps"
+	achievement_navigation_runner.free()
+	if achievement_hooks_valid:
+		print("PASSED: TestAchievementUnlockHooksAndNavigation")
+		passed += 1
+	else:
+		print("FAILED: TestAchievementUnlockHooksAndNavigation")
 		failed += 1
 
 	print("--- TESTS COMPLETED: PASSED=%d, FAILED=%d ---" % [passed, failed])

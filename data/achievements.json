@@ -1,0 +1,74 @@
+{
+  "field_guide_enemy_ids": [
+    "mote",
+    "skitter",
+    "husk",
+    "shade",
+    "splitter",
+    "mender",
+    "stone_colossus",
+    "shadow_shifter",
+    "gale_warden",
+    "void_reaver"
+  ],
+  "hero_skill_ids": ["wren", "bram", "ysolde"],
+  "groups": [
+    {
+      "name": "COMBAT",
+      "achievements": [
+        {
+          "id": "first_victory",
+          "name": "First Victory",
+          "description": "Win any map and prove your defenses can hold the line.",
+          "requirement": "Win a run on any map.",
+          "reward": 30
+        },
+        {
+          "id": "paragon_forged",
+          "name": "Forge a Paragon",
+          "description": "Unite three perfected paths into a legendary keeper.",
+          "requirement": "Forge any Paragon during a run.",
+          "reward": 50
+        }
+      ]
+    },
+    {
+      "name": "COLLECTION",
+      "achievements": [
+        {
+          "id": "all_map_medals",
+          "name": "A Complete Set",
+          "description": "Earn Bronze, Silver, and Gold medals together on one map.",
+          "requirement": "Earn all three medals on the same map.",
+          "reward": 60
+        },
+        {
+          "id": "field_guide_complete",
+          "name": "Field Naturalist",
+          "description": "Record every standard enemy and every boss in the Field Guide.",
+          "requirement": "Discover all 10 enemy entries.",
+          "reward": 60
+        }
+      ]
+    },
+    {
+      "name": "MASTERY",
+      "achievements": [
+        {
+          "id": "chimps_clear",
+          "name": "No Room for Error",
+          "description": "Complete a map with every CHIMPS rule active.",
+          "requirement": "Win any map in CHIMPS mode.",
+          "reward": 100
+        },
+        {
+          "id": "all_hero_skills",
+          "name": "Hero Mastery",
+          "description": "Put every hero's unique active skill to work.",
+          "requirement": "Successfully use Wren, Bram, and Ysolde's active skills.",
+          "reward": 60
+        }
+      ]
+    }
+  ]
+}

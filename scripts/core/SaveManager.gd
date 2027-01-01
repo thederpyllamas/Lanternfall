@@ -4,7 +4,7 @@ extends RefCounted
 const SAVE_PATH: String = "user://lanternfall_save.json"
 const BACKUP_PATH: String = "user://lanternfall_save.bak"
 const TEMP_PATH: String = "user://lanternfall_save.json.tmp"
-const CURRENT_VERSION: int = 5
+const CURRENT_VERSION: int = 6
 const MEDAL_THRESHOLDS: Dictionary = {"bronze": 25, "silver": 50, "gold": 100}
 
 static func medals_for_round(round_reached: int) -> Dictionary:
@@ -19,6 +19,7 @@ static func default_data() -> Dictionary:
 		"unlocks": {},
 		"embers": 0,
 		"knowledge": {"unlocked": []},
+		"achievements": {"unlocked": [], "used_hero_skills": []},
 		"settings": {"fps_cap": 30, "battery_saver": false, "auto_rotate": true, "sound": true},
 		"progression": {"hero_levels": {"wren": 1, "bram": 1, "ysolde": 1}, "best_rounds": {}, "map_records": {}, "selected_map": "mill_road", "selected_hero": "wren", "tutorial_seen": false, "field_guide": []},
 		"saved_run": {}
@@ -72,7 +73,7 @@ static func _read_dictionary(path: String) -> Dictionary:
 static func _normalize(source: Dictionary) -> Dictionary:
 	var normalized = default_data()
 	for key in source:
-		if key in ["settings", "progression", "knowledge"]:
+		if key in ["settings", "progression", "knowledge", "achievements"]:
 			continue
 		normalized[key] = source[key]
 	var source_settings: Dictionary = source.get("settings", {}) if source.get("settings", {}) is Dictionary else {}
@@ -155,6 +156,23 @@ static func _normalize(source: Dictionary) -> Dictionary:
 	var unlocked_perks = source_knowledge.get("unlocked", [])
 	knowledge["unlocked"] = unlocked_perks if unlocked_perks is Array else []
 	normalized["knowledge"] = knowledge
+	var source_achievements = source.get("achievements", {})
+	var achievement_source: Dictionary = source_achievements if source_achievements is Dictionary else {}
+	var unlocked_achievements = []
+	var unlocked_value = achievement_source.get("unlocked", [])
+	if unlocked_value is Array:
+		for achievement_value in unlocked_value:
+			var achievement_id = str(achievement_value)
+			if not achievement_id.is_empty() and not unlocked_achievements.has(achievement_id):
+				unlocked_achievements.append(achievement_id)
+	var used_hero_skills = []
+	var used_skills_value = achievement_source.get("used_hero_skills", [])
+	if used_skills_value is Array:
+		for hero_value in used_skills_value:
+			var hero_id = str(hero_value)
+			if not hero_id.is_empty() and not used_hero_skills.has(hero_id):
+				used_hero_skills.append(hero_id)
+	normalized["achievements"] = {"unlocked": unlocked_achievements, "used_hero_skills": used_hero_skills}
 	var source_unlocks = source.get("unlocks", {})
 	normalized["unlocks"] = source_unlocks if source_unlocks is Dictionary else {}
 	var source_saved_run = source.get("saved_run", {})
