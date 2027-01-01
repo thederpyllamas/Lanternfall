@@ -271,7 +271,7 @@ func _initialize() -> void:
 	mode_data_valid = mode_data_valid and int(ModeSystem.get_mode("hard_standard").lives) == 100
 	mode_data_valid = mode_data_valid and ModeSystem.keeper_allowed(primary_mode, keeper_catalog.slinger)
 	mode_data_valid = mode_data_valid and not ModeSystem.keeper_allowed(primary_mode, keeper_catalog.harpooner)
-	mode_data_valid = mode_data_valid and bool(chimps_mode.no_bonus_income) and not bool(chimps_mode.no_income) and bool(chimps_mode.no_selling) and bool(chimps_mode.no_mastery)
+	mode_data_valid = mode_data_valid and bool(chimps_mode.get("no_bonus_income", false)) and not bool(chimps_mode.get("no_income", false)) and bool(chimps_mode.get("no_selling", false)) and bool(chimps_mode.get("no_mastery", false))
 	mode_data_valid = mode_data_valid and int(ModeSystem.get_mode("easy_deflation").get("round_limit", 0)) == 40
 	mode_data_valid = mode_data_valid and is_equal_approx(float(ModeSystem.get_mode("hard_impoppable").get("cost_multiplier", 1.0)), 1.2)
 	mode_data_valid = mode_data_valid and bool(boss_rush_mode_data.get("boss_rush", false)) and int(boss_rush_mode_data.get("coins", 0)) == 1200 and int(boss_rush_mode_data.get("lives", 0)) == 50 and int(boss_rush_mode_data.get("round_limit", 0)) == 10
