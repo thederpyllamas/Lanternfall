@@ -742,7 +742,8 @@ func _finish(won: bool) -> void:
 	result = "Victory" if won else "Defeat"
 	running = false
 	game.is_paused = false
-	get_tree().paused = false
+	if is_inside_tree():
+		get_tree().paused = false
 	if not run_rewarded and game.allows_mastery():
 		mastery_manager.earn_embers(maxi(2, int(ceil(float(game.current_wave) * 0.5))) + (20 if won else 0))
 		run_rewarded = true
