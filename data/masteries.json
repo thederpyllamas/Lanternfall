@@ -1,30 +1,30 @@
 {
   "kinetic": {
-    "name": "Kinetic Mastery",
+    "name": "Kinetic Knowledge",
     "perks": [
-      {"id": "sharp_edge", "name": "Sharp Edge", "cost": 100, "bonus": "slinger_damage_plus_10_percent"},
-      {"id": "heavy_impact", "name": "Heavy Impact", "cost": 250, "bonus": "harpooner_armor_pierce_plus_1"}
+      {"id": "sharp_edge", "name": "Sharp Edge", "cost": 100, "bonus": "slinger_damage_plus_10_percent", "description": "Slingers deal 10% more damage."},
+      {"id": "heavy_impact", "name": "Heavy Impact", "cost": 250, "bonus": "harpooner_armor_pierce_plus_1", "description": "Harpooners gain one armor pierce."}
     ]
   },
   "thermal": {
-    "name": "Thermal Mastery",
+    "name": "Thermal Knowledge",
     "perks": [
-      {"id": "hot_coals", "name": "Hot Coals", "cost": 120, "bonus": "kiln_burn_duration_plus_2s"},
-      {"id": "storm_surge", "name": "Storm Surge", "cost": 300, "bonus": "stormcaller_jumps_plus_2"}
+      {"id": "hot_coals", "name": "Hot Coals", "cost": 120, "bonus": "kiln_burn_duration_plus_2s", "description": "Kiln burns last two seconds longer."},
+      {"id": "storm_surge", "name": "Storm Surge", "cost": 300, "bonus": "stormcaller_jumps_plus_2", "description": "Stormcaller attacks pierce two additional targets."}
     ]
   },
   "economic": {
-    "name": "Economic Mastery",
+    "name": "Economic Knowledge",
     "perks": [
-      {"id": "starter_savings", "name": "Starter Savings", "cost": 150, "bonus": "start_with_plus_100_coins"},
-      {"id": "compound_growth", "name": "Compound Growth", "cost": 350, "bonus": "miller_interest_plus_2_percent"}
+      {"id": "starter_savings", "name": "Starter Savings", "cost": 150, "bonus": "start_with_plus_100_coins", "description": "Begin eligible runs with 100 extra coins."},
+      {"id": "compound_growth", "name": "Compound Growth", "cost": 350, "bonus": "miller_interest_plus_2_percent", "description": "Millers gain two percentage points of interest."}
     ]
   },
   "hero": {
-    "name": "Hero Mastery",
+    "name": "Hero Lantern Knowledge",
     "perks": [
-      {"id": "quick_study", "name": "Quick Study", "cost": 200, "bonus": "hero_xp_gain_plus_15_percent"},
-      {"id": "tactical_ready", "name": "Tactical Ready", "cost": 400, "bonus": "hero_ability_cooldown_minus_10_percent"}
+      {"id": "quick_study", "name": "Quick Study", "cost": 200, "bonus": "hero_xp_gain_plus_15_percent", "description": "Heroes gain 15% more experience."},
+      {"id": "tactical_ready", "name": "Tactical Ready", "cost": 400, "bonus": "hero_attack_speed_plus_10_percent", "description": "Heroes attack 10% faster."}
     ]
   }
 }

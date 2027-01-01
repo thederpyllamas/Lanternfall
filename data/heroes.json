@@ -2,28 +2,81 @@
   "wren": {
     "name": "Wren",
     "role": "Scout",
-    "max_level": 20,
-    "abilities": [
-      {"level": 3, "name": "Flare Scout", "cooldown": 30.0, "effect": "reveals_stealth_global"},
-      {"level": 10, "name": "Sniper Mark", "cooldown": 45.0, "effect": "crit_multiplier_aura"}
+    "color": "e5b85c",
+    "active_skill": {
+      "id": "flare_volley",
+      "name": "Flare Volley",
+      "description": "Strikes up to 5 targetable enemies in range for 4x damage.",
+      "cooldown": 24.0,
+      "effect": "flare_volley",
+      "damage_mult": 4.0,
+      "targets": 5,
+      "range_mult": 1.25,
+      "flash_radius": 300.0,
+      "sfx_frequency": 760.0
+    },
+    "base_stats": {"damage": 24, "range": 235, "cooldown": 0.72, "pierce": 2, "splash": 0},
+    "passives": [
+      {"level": 2, "name": "Sure Aim", "description": "Deals 15% more damage.", "damage_mult": 1.15},
+      {"level": 4, "name": "Split Shot", "description": "Strikes one additional target.", "pierce": 3},
+      {"level": 7, "name": "Farseeing", "description": "Extends attack range by 15%.", "range_mult": 1.15},
+      {"level": 10, "name": "Lantern Flare", "description": "Reveals every stealth enemy.", "global_illumination": true},
+      {"level": 14, "name": "Deadeye", "description": "Deals 30% more damage.", "damage_mult": 1.3},
+      {"level": 17, "name": "Quickdraw", "description": "Attacks 20% faster.", "cooldown_mult": 0.8},
+      {"level": 20, "name": "Master Scout", "description": "Deals 80% more damage and pierces five targets.", "damage_mult": 1.8, "pierce": 5}
     ]
   },
   "bram": {
     "name": "Bram",
     "role": "Smith",
-    "max_level": 20,
-    "abilities": [
-      {"level": 3, "name": "Anvil Bash", "cooldown": 25.0, "effect": "stun_and_armor_break"},
-      {"level": 10, "name": "Forgemaster Aura", "cooldown": 50.0, "effect": "buff_keeper_damage"}
+    "color": "d98964",
+    "active_skill": {
+      "id": "forge_quake",
+      "name": "Forge Quake",
+      "description": "Stuns and damages all enemies near Bram for 2.5s. Bosses resist.",
+      "cooldown": 30.0,
+      "effect": "forge_quake",
+      "damage_mult": 3.0,
+      "stun_duration": 2.5,
+      "range_mult": 1.15,
+      "flash_radius": 215.0,
+      "sfx_frequency": 420.0
+    },
+    "base_stats": {"damage": 36, "range": 175, "cooldown": 1.15, "pierce": 1, "splash": 46},
+    "passives": [
+      {"level": 2, "name": "Tempered Edge", "description": "Deals 20% more damage.", "damage_mult": 1.2},
+      {"level": 4, "name": "Wide Hammer", "description": "Increases blast radius to 64.", "splash": 64},
+      {"level": 7, "name": "Workshop Aura", "description": "Nearby keepers attack 12% faster.", "keeper_buff_atk": 1.12, "aura_range": 180},
+      {"level": 10, "name": "Masterwork", "description": "Nearby keepers deal 20% more damage.", "keeper_buff_damage": 1.2, "aura_range": 210},
+      {"level": 14, "name": "Heavy Forging", "description": "Deals 50% more damage.", "damage_mult": 1.5},
+      {"level": 17, "name": "Foundry Burst", "description": "Increases blast radius to 100.", "splash": 100},
+      {"level": 20, "name": "Living Anvil", "description": "Nearby keepers attack 35% faster and deal 35% more damage.", "keeper_buff_atk": 1.35, "keeper_buff_damage": 1.35, "aura_range": 250}
     ]
   },
   "ysolde": {
     "name": "Ysolde",
     "role": "Frost Mage",
-    "max_level": 20,
-    "abilities": [
-      {"level": 3, "name": "Glacial Spike", "cooldown": 35.0, "effect": "freeze_lane"},
-      {"level": 10, "name": "Blizzard Storm", "cooldown": 60.0, "effect": "map_wide_slow_and_damage"}
+    "color": "91c5ed",
+    "active_skill": {
+      "id": "glacial_hush",
+      "name": "Glacial Hush",
+      "description": "Freezes all enemies on the field for 2.2s and deals light damage. Bosses resist.",
+      "cooldown": 38.0,
+      "effect": "glacial_hush",
+      "damage_mult": 1.2,
+      "freeze_duration": 2.2,
+      "flash_radius": 430.0,
+      "sfx_frequency": 900.0
+    },
+    "base_stats": {"damage": 14, "range": 220, "cooldown": 1.0, "pierce": 1, "splash": 45, "slow_factor": 0.68, "slow_duration": 1.2},
+    "passives": [
+      {"level": 2, "name": "Bitter Chill", "description": "Slows enemies to 55% speed.", "slow_factor": 0.55},
+      {"level": 4, "name": "Frost Ring", "description": "Increases blast radius to 65.", "splash": 65},
+      {"level": 7, "name": "Cold Focus", "description": "Attacks 15% faster.", "cooldown_mult": 0.85},
+      {"level": 10, "name": "Deep Freeze", "description": "Slows enemies to 35% speed for longer.", "slow_factor": 0.35, "slow_duration": 2.0},
+      {"level": 14, "name": "Ice Shards", "description": "Deals 80% more damage.", "damage_mult": 1.8},
+      {"level": 17, "name": "Whiteout", "description": "Increases blast radius to 120.", "splash": 120},
+      {"level": 20, "name": "Winter's Heart", "description": "Slows enemies to 20% speed and attacks faster.", "slow_factor": 0.2, "cooldown_mult": 0.65}
     ]
   }
 }

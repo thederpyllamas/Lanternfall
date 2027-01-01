@@ -1,0 +1,106 @@
+{
+  "slinger": {
+    "path_2": [
+      {"tier": 3, "name": "Stonebreaker", "cost": 750, "damage_mult": 1.4, "pierce": 8},
+      {"tier": 4, "name": "Splitting Shards", "cost": 1800, "splash": 48.0, "pierce": 10},
+      {"tier": 5, "name": "Earthsplitter Engine", "cost": 12000, "damage_mult": 3.0, "pierce": 14}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Cliffsight", "cost": 600, "range_mult": 1.25},
+      {"tier": 4, "name": "Trueflight", "cost": 1800, "damage_mult": 1.7},
+      {"tier": 5, "name": "Horizon Breaker", "cost": 14000, "range_mult": 1.5, "damage_mult": 4.0}
+    ],
+    "paragon": {"name": "Apex Bouldering Engine", "required_investment": 30000, "required_pops": 500}
+  },
+  "bellringer": {
+    "path_2": [
+      {"tier": 3, "name": "Hammerbeat", "cost": 1000, "cooldown_mult": 0.65},
+      {"tier": 4, "name": "Rolling Cadence", "cost": 2400, "cooldown_mult": 0.55, "damage_mult": 1.5},
+      {"tier": 5, "name": "Heartbeat Cyclone", "cost": 11000, "cooldown_mult": 0.45, "damage": 90}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Resonant Hall", "cost": 900, "range_mult": 1.25},
+      {"tier": 4, "name": "Deep Chamber", "cost": 2100, "aoe_radius": 280.0, "slow_duration": 2.5},
+      {"tier": 5, "name": "Cathedral of Sound", "cost": 9000, "aoe_radius": 400.0, "damage_mult": 3.0}
+    ],
+    "paragon": {"name": "Resonant Cataclysm", "required_investment": 30000, "required_pops": 500}
+  },
+  "kiln": {
+    "path_2": [
+      {"tier": 3, "name": "Flash Furnace", "cost": 1000, "cooldown_mult": 0.65},
+      {"tier": 4, "name": "White-Hot Core", "cost": 2600, "burn_dps": 90, "slow_duration": 2.0},
+      {"tier": 5, "name": "Solar Ignition", "cost": 11000, "cooldown_mult": 0.5, "damage_mult": 3.0}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Kilnmaster's Reach", "cost": 900, "range_mult": 1.25},
+      {"tier": 4, "name": "Magma Basin", "cost": 2400, "splash_mult": 1.8},
+      {"tier": 5, "name": "Caldera Crown", "cost": 9000, "range_mult": 1.5, "splash": 160.0}
+    ],
+    "paragon": {"name": "Infernal Core", "required_investment": 32000, "required_pops": 500}
+  },
+  "harpooner": {
+    "path_2": [
+      {"tier": 3, "name": "Rapid Winch", "cost": 1200, "cooldown_mult": 0.65},
+      {"tier": 4, "name": "Double-Barbed Line", "cost": 3000, "pierce": 3},
+      {"tier": 5, "name": "Leviathan's Volley", "cost": 13000, "cooldown_mult": 0.5, "damage_mult": 2.5}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Farwater Sight", "cost": 1000, "range_mult": 1.3},
+      {"tier": 4, "name": "Ocean's Eye", "cost": 2800, "bonus_vs_armored": 5.0},
+      {"tier": 5, "name": "Abyssal Reach", "cost": 10000, "range_mult": 1.8, "damage_mult": 2.0}
+    ],
+    "paragon": {"name": "Leviathan Harpoon", "required_investment": 35000, "required_pops": 500}
+  },
+  "beekeeper": {
+    "path_2": [
+      {"tier": 3, "name": "Sticky Amber", "cost": 1000, "slow_mult": 0.45, "slow_duration": 3.0},
+      {"tier": 4, "name": "Resin Snare", "cost": 2600, "root_duration": 1.0},
+      {"tier": 5, "name": "Amber Prison", "cost": 11000, "root_duration": 2.5, "splash": 90.0}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Hive Pathfinder", "cost": 850, "range_mult": 1.3},
+      {"tier": 4, "name": "Skywide Swarm", "cost": 2200, "swarm_size": 8},
+      {"tier": 5, "name": "Worldtree Hive", "cost": 9000, "range_mult": 1.8, "swarm_size": 16}
+    ],
+    "paragon": {"name": "Swarm Sovereign", "required_investment": 30000, "required_pops": 500}
+  },
+  "lamplighter": {
+    "path_2": [
+      {"tier": 3, "name": "Prism Focus", "cost": 1000, "damage_mult": 1.8},
+      {"tier": 4, "name": "Beacon Network", "cost": 2500, "keeper_buff_atk": 1.35},
+      {"tier": 5, "name": "Solar Convergence", "cost": 10000, "keeper_buff_atk": 1.6, "global_illumination": true}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Everbright Wick", "cost": 900, "cooldown_mult": 0.7},
+      {"tier": 4, "name": "Dawnfire", "cost": 2300, "burn_dps": 45},
+      {"tier": 5, "name": "Perpetual Dawn", "cost": 9000, "cooldown_mult": 0.5, "damage_mult": 2.5}
+    ],
+    "paragon": {"name": "Solarium Nexus", "required_investment": 30000, "required_pops": 500}
+  },
+  "miller": {
+    "path_2": [
+      {"tier": 3, "name": "Market Ledger", "cost": 1800, "interest_rate": 0.18},
+      {"tier": 4, "name": "Royal Exchange", "cost": 4500, "interest_rate": 0.28},
+      {"tier": 5, "name": "Golden Reserve", "cost": 18000, "interest_rate": 0.45, "income_mult": 4.0}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Granary Walls", "cost": 1200, "health_buff": 40},
+      {"tier": 4, "name": "Stone Silos", "cost": 3000, "health_buff": 100, "keeper_buff_atk": 1.1},
+      {"tier": 5, "name": "Harvest Citadel", "cost": 9000, "health_buff": 250, "keeper_buff_atk": 1.25}
+    ],
+    "paragon": {"name": "Golden Harvest Treasury", "required_investment": 40000, "required_pops": 500}
+  },
+  "stormcaller": {
+    "path_2": [
+      {"tier": 3, "name": "Thunderhead", "cost": 1500, "shock_slow": 0.45, "slow_duration": 1.8},
+      {"tier": 4, "name": "Magnetic Surge", "cost": 3600, "pull_back": 90.0, "jumps": 8},
+      {"tier": 5, "name": "Polar Tempest", "cost": 14000, "shock_slow": 0.25, "splash": 130.0}
+    ],
+    "path_3": [
+      {"tier": 3, "name": "Cloudpiercer", "cost": 1000, "range_mult": 1.3},
+      {"tier": 4, "name": "Stormfront", "cost": 2800, "splash": 85.0},
+      {"tier": 5, "name": "Skybreaker", "cost": 10000, "range_mult": 1.7, "damage_mult": 3.0}
+    ],
+    "paragon": {"name": "Tempest Overlord", "required_investment": 35000, "required_pops": 500}
+  }
+}

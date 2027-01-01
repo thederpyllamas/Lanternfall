@@ -2,10 +2,11 @@
   "slinger": {
     "name": "Slinger",
     "class": "Primary",
-    "cost": 100,
+    "cost": 200,
     "range": 160.0,
     "attack_cooldown": 0.8,
     "damage": 12,
+    "pierce": 2,
     "target_mode": "first",
     "paths": {
       "path_1": [
@@ -13,7 +14,7 @@
         {"tier": 2, "name": "Heavy Pebble", "cost": 250, "damage_mult": 1.7},
         {"tier": 3, "name": "Shrapnel Shot", "cost": 500, "splash": 35.0},
         {"tier": 4, "name": "Bouncing Boulder", "cost": 1400, "bounces": 3},
-        {"tier": 5, "name": "Apex Bouldering Engine", "cost": 6000, "damage_mult": 8.0}
+        {"tier": 5, "name": "Apex Bouldering Engine", "cost": 8000, "damage_mult": 8.0}
       ],
       "path_2": [
         {"tier": 1, "name": "Piercing Flint", "cost": 150, "pierce": 3},
@@ -58,6 +59,7 @@
     "range": 140.0,
     "attack_cooldown": 1.8,
     "damage": 30,
+    "splash": 28.0,
     "target_mode": "first",
     "paths": {
       "path_1": [
@@ -137,6 +139,8 @@
     "attack_cooldown": 1.5,
     "damage": 10,
     "target_mode": "first",
+    "aura_range": 200.0,
+    "reveals_stealth": true,
     "paths": {
       "path_1": [
         {"tier": 1, "name": "High Lumen", "cost": 220, "radius_mult": 1.5},

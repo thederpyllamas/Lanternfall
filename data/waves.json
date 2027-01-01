@@ -1,102 +1,141 @@
-[
-  {
-    "wave_id": 1,
-    "is_night": false,
-    "spawn_delay": 1.2,
-    "groups": [
-      {"enemy_type": "mote", "count": 15, "interval": 1.0}
-    ],
-    "reward": 50
+{
+  "rounds": [
+    {"round":1,"coin_payout":40,"groups":[{"enemy_type":"mote","count":12,"interval":0.85,"health_multiplier":1.0}]},
+    {"round":2,"coin_payout":44,"groups":[{"enemy_type":"mote","count":15,"interval":0.78,"health_multiplier":1.0}]},
+    {"round":3,"coin_payout":48,"groups":[{"enemy_type":"mote","count":14,"interval":0.72,"health_multiplier":1.0},{"enemy_type":"skitter","count":6,"interval":0.75,"health_multiplier":1.0}]},
+    {"round":4,"coin_payout":52,"groups":[{"enemy_type":"mote","count":18,"interval":0.68,"health_multiplier":1.0},{"enemy_type":"skitter","count":8,"interval":0.68,"health_multiplier":1.0}]},
+    {"round":5,"coin_payout":56,"groups":[{"enemy_type":"husk","count":2,"interval":1.8,"health_multiplier":1.0},{"enemy_type":"mote","count":18,"interval":0.65,"health_multiplier":1.02}]},
+    {"round":6,"coin_payout":60,"groups":[{"enemy_type":"skitter","count":14,"interval":0.62,"health_multiplier":1.0},{"enemy_type":"mote","count":18,"interval":0.62,"health_multiplier":1.03}]},
+    {"round":7,"coin_payout":64,"groups":[{"enemy_type":"mote","count":22,"interval":0.58,"health_multiplier":1.04},{"enemy_type":"skitter","count":12,"interval":0.58,"health_multiplier":1.02}]},
+    {"round":8,"coin_payout":68,"groups":[{"enemy_type":"husk","count":3,"interval":1.55,"health_multiplier":1.05},{"enemy_type":"mote","count":20,"interval":0.55,"health_multiplier":1.04}]},
+    {"round":9,"coin_payout":72,"groups":[{"enemy_type":"shade","count":6,"interval":0.72,"health_multiplier":1.0},{"enemy_type":"skitter","count":14,"interval":0.54,"health_multiplier":1.05}]},
+    {"round":10,"coin_payout":78,"groups":[{"enemy_type":"mote","count":26,"interval":0.48,"health_multiplier":1.08},{"enemy_type":"skitter","count":12,"interval":0.48,"health_multiplier":1.05},{"enemy_type":"husk","count":2,"interval":1.4,"health_multiplier":1.05}]},
+    {"round":11,"coin_payout":82,"groups":[{"enemy_type":"shade","count":8,"interval":0.58,"health_multiplier":1.05},{"enemy_type":"mote","count":22,"interval":0.5,"health_multiplier":1.08}]},
+    {"round":12,"coin_payout":86,"groups":[{"enemy_type":"skitter","count":22,"interval":0.44,"health_multiplier":1.08},{"enemy_type":"husk","count":4,"interval":1.2,"health_multiplier":1.08}]},
+    {"round":13,"coin_payout":90,"groups":[{"enemy_type":"mote","count":28,"interval":0.44,"health_multiplier":1.1},{"enemy_type":"shade","count":10,"interval":0.48,"health_multiplier":1.08}]},
+    {"round":14,"coin_payout":96,"groups":[{"enemy_type":"splitter","count":2,"interval":1.5,"health_multiplier":1.05},{"enemy_type":"mote","count":24,"interval":0.44,"health_multiplier":1.1}]},
+    {"round":15,"coin_payout":102,"groups":[{"enemy_type":"skitter","count":26,"interval":0.4,"health_multiplier":1.12},{"enemy_type":"husk","count":5,"interval":1.1,"health_multiplier":1.12}]},
+    {"round":16,"coin_payout":108,"groups":[{"enemy_type":"shade","count":12,"interval":0.42,"health_multiplier":1.1},{"enemy_type":"skitter","count":20,"interval":0.4,"health_multiplier":1.14}]},
+    {"round":17,"coin_payout":114,"groups":[{"enemy_type":"mote","count":30,"interval":0.38,"health_multiplier":1.16},{"enemy_type":"splitter","count":3,"interval":1.3,"health_multiplier":1.12}]},
+    {"round":18,"coin_payout":120,"groups":[{"enemy_type":"mender","count":2,"interval":2.6,"health_multiplier":1.1},{"enemy_type":"skitter","count":22,"interval":0.38,"health_multiplier":1.16}]},
+    {"round":19,"coin_payout":128,"groups":[{"enemy_type":"shade","count":14,"interval":0.36,"health_multiplier":1.15},{"enemy_type":"husk","count":5,"interval":1.0,"health_multiplier":1.16},{"enemy_type":"mote","count":20,"interval":0.36,"health_multiplier":1.18}]},
+    {"round":20,"coin_payout":140,"groups":[{"enemy_type":"splitter","count":4,"interval":1.05,"health_multiplier":1.2},{"enemy_type":"mender","count":2,"interval":2.2,"health_multiplier":1.15},{"enemy_type":"skitter","count":24,"interval":0.34,"health_multiplier":1.2}]},
+    {"round":21,"coin_payout":150,"groups":[{"enemy_type":"mote","count":30,"interval":0.34,"health_multiplier":1.22},{"enemy_type":"husk","count":6,"interval":0.95,"health_multiplier":1.2}]},
+    {"round":22,"coin_payout":160,"groups":[{"enemy_type":"shade","count":16,"interval":0.34,"health_multiplier":1.2},{"enemy_type":"skitter","count":26,"interval":0.32,"health_multiplier":1.24}]},
+    {"round":23,"coin_payout":170,"groups":[{"enemy_type":"splitter","count":5,"interval":0.95,"health_multiplier":1.22},{"enemy_type":"mote","count":28,"interval":0.32,"health_multiplier":1.26}]},
+    {"round":24,"coin_payout":180,"groups":[{"enemy_type":"mender","count":3,"interval":1.9,"health_multiplier":1.22},{"enemy_type":"skitter","count":30,"interval":0.3,"health_multiplier":1.28}]},
+    {"round":25,"coin_payout":195,"groups":[{"enemy_type":"husk","count":8,"interval":0.8,"health_multiplier":1.28},{"enemy_type":"shade","count":18,"interval":0.3,"health_multiplier":1.25}]},
+    {"round":26,"coin_payout":210,"groups":[{"enemy_type":"mote","count":34,"interval":0.3,"health_multiplier":1.3},{"enemy_type":"splitter","count":5,"interval":0.8,"health_multiplier":1.28}]},
+    {"round":27,"coin_payout":225,"groups":[{"enemy_type":"skitter","count":34,"interval":0.27,"health_multiplier":1.32},{"enemy_type":"mender","count":3,"interval":1.8,"health_multiplier":1.3}]},
+    {"round":28,"coin_payout":240,"groups":[{"enemy_type":"shade","count":20,"interval":0.28,"health_multiplier":1.32},{"enemy_type":"husk","count":9,"interval":0.72,"health_multiplier":1.34}]},
+    {"round":29,"coin_payout":255,"groups":[{"enemy_type":"splitter","count":7,"interval":0.72,"health_multiplier":1.35},{"enemy_type":"skitter","count":30,"interval":0.26,"health_multiplier":1.36}]},
+    {"round":30,"coin_payout":275,"groups":[{"enemy_type":"mote","count":40,"interval":0.26,"health_multiplier":1.4},{"enemy_type":"mender","count":4,"interval":1.5,"health_multiplier":1.36}]},
+    {"round":31,"coin_payout":290,"groups":[{"enemy_type":"husk","count":10,"interval":0.68,"health_multiplier":1.42},{"enemy_type":"shade","count":22,"interval":0.25,"health_multiplier":1.38}]},
+    {"round":32,"coin_payout":305,"groups":[{"enemy_type":"skitter","count":38,"interval":0.24,"health_multiplier":1.44},{"enemy_type":"splitter","count":7,"interval":0.65,"health_multiplier":1.4}]},
+    {"round":33,"coin_payout":320,"groups":[{"enemy_type":"mender","count":4,"interval":1.4,"health_multiplier":1.42},{"enemy_type":"mote","count":42,"interval":0.24,"health_multiplier":1.46}]},
+    {"round":34,"coin_payout":340,"groups":[{"enemy_type":"shade","count":26,"interval":0.23,"health_multiplier":1.46},{"enemy_type":"husk","count":12,"interval":0.6,"health_multiplier":1.48}]},
+    {"round":35,"coin_payout":360,"groups":[{"enemy_type":"splitter","count":9,"interval":0.58,"health_multiplier":1.5},{"enemy_type":"skitter","count":42,"interval":0.22,"health_multiplier":1.52}]},
+    {"round":36,"coin_payout":380,"groups":[{"enemy_type":"mender","count":5,"interval":1.25,"health_multiplier":1.52},{"enemy_type":"mote","count":46,"interval":0.22,"health_multiplier":1.55}]},
+    {"round":37,"coin_payout":405,"groups":[{"enemy_type":"husk","count":14,"interval":0.52,"health_multiplier":1.58},{"enemy_type":"shade","count":28,"interval":0.21,"health_multiplier":1.56}]},
+    {"round":38,"coin_payout":430,"groups":[{"enemy_type":"splitter","count":10,"interval":0.5,"health_multiplier":1.62},{"enemy_type":"skitter","count":46,"interval":0.2,"health_multiplier":1.62}]},
+    {"round":39,"coin_payout":460,"groups":[{"enemy_type":"mender","count":6,"interval":1.1,"health_multiplier":1.68},{"enemy_type":"husk","count":16,"interval":0.48,"health_multiplier":1.68},{"enemy_type":"shade","count":30,"interval":0.2,"health_multiplier":1.65}]},
+    {"round":40,"coin_payout":700,"groups":[{"enemy_type":"mote","count":35,"interval":0.2,"health_multiplier":1.72},{"enemy_type":"skitter","count":35,"interval":0.19,"health_multiplier":1.75},{"enemy_type":"husk","count":14,"interval":0.48,"health_multiplier":1.8}]},
+    {"round":41,"coin_payout":480,"groups":[{"enemy_type":"shade","count":30,"interval":0.2,"health_multiplier":1.82},{"enemy_type":"splitter","count":10,"interval":0.48,"health_multiplier":1.8}]},
+    {"round":42,"coin_payout":500,"groups":[{"enemy_type":"mender","count":6,"interval":1.0,"health_multiplier":1.84},{"enemy_type":"skitter","count":48,"interval":0.19,"health_multiplier":1.86}]},
+    {"round":43,"coin_payout":525,"groups":[{"enemy_type":"husk","count":18,"interval":0.44,"health_multiplier":1.9},{"enemy_type":"mote","count":48,"interval":0.19,"health_multiplier":1.9}]},
+    {"round":44,"coin_payout":550,"groups":[{"enemy_type":"splitter","count":12,"interval":0.42,"health_multiplier":1.92},{"enemy_type":"shade","count":34,"interval":0.18,"health_multiplier":1.92}]},
+    {"round":45,"coin_payout":575,"groups":[{"enemy_type":"mender","count":7,"interval":0.9,"health_multiplier":1.95},{"enemy_type":"husk","count":20,"interval":0.42,"health_multiplier":1.98}]},
+    {"round":46,"coin_payout":600,"groups":[{"enemy_type":"skitter","count":54,"interval":0.17,"health_multiplier":2.0},{"enemy_type":"splitter","count":12,"interval":0.4,"health_multiplier":2.0}]},
+    {"round":47,"coin_payout":630,"groups":[{"enemy_type":"shade","count":38,"interval":0.17,"health_multiplier":2.03},{"enemy_type":"mote","count":55,"interval":0.17,"health_multiplier":2.05}]},
+    {"round":48,"coin_payout":660,"groups":[{"enemy_type":"mender","count":8,"interval":0.82,"health_multiplier":2.08},{"enemy_type":"husk","count":22,"interval":0.38,"health_multiplier":2.1}]},
+    {"round":49,"coin_payout":690,"groups":[{"enemy_type":"splitter","count":14,"interval":0.36,"health_multiplier":2.12},{"enemy_type":"skitter","count":58,"interval":0.16,"health_multiplier":2.14}]},
+    {"round":50,"coin_payout":725,"groups":[{"enemy_type":"mote","count":62,"interval":0.16,"health_multiplier":2.18},{"enemy_type":"shade","count":40,"interval":0.16,"health_multiplier":2.18}]},
+    {"round":51,"coin_payout":760,"groups":[{"enemy_type":"husk","count":24,"interval":0.34,"health_multiplier":2.2},{"enemy_type":"mender","count":8,"interval":0.78,"health_multiplier":2.2}]},
+    {"round":52,"coin_payout":800,"groups":[{"enemy_type":"skitter","count":64,"interval":0.15,"health_multiplier":2.24},{"enemy_type":"splitter","count":16,"interval":0.34,"health_multiplier":2.25}]},
+    {"round":53,"coin_payout":840,"groups":[{"enemy_type":"shade","count":44,"interval":0.15,"health_multiplier":2.3},{"enemy_type":"mote","count":64,"interval":0.15,"health_multiplier":2.32}]},
+    {"round":54,"coin_payout":880,"groups":[{"enemy_type":"mender","count":9,"interval":0.72,"health_multiplier":2.34},{"enemy_type":"husk","count":26,"interval":0.32,"health_multiplier":2.36}]},
+    {"round":55,"coin_payout":925,"groups":[{"enemy_type":"splitter","count":18,"interval":0.3,"health_multiplier":2.4},{"enemy_type":"skitter","count":68,"interval":0.14,"health_multiplier":2.4}]},
+    {"round":56,"coin_payout":970,"groups":[{"enemy_type":"shade","count":48,"interval":0.14,"health_multiplier":2.45},{"enemy_type":"mender","count":10,"interval":0.68,"health_multiplier":2.44}]},
+    {"round":57,"coin_payout":1020,"groups":[{"enemy_type":"husk","count":30,"interval":0.3,"health_multiplier":2.5},{"enemy_type":"mote","count":72,"interval":0.14,"health_multiplier":2.52}]},
+    {"round":58,"coin_payout":1070,"groups":[{"enemy_type":"splitter","count":20,"interval":0.28,"health_multiplier":2.55},{"enemy_type":"shade","count":52,"interval":0.13,"health_multiplier":2.56}]},
+    {"round":59,"coin_payout":1125,"groups":[{"enemy_type":"mender","count":11,"interval":0.62,"health_multiplier":2.6},{"enemy_type":"skitter","count":76,"interval":0.13,"health_multiplier":2.62},{"enemy_type":"husk","count":32,"interval":0.28,"health_multiplier":2.62}]},
+    {"round":60,"coin_payout":1650,"groups":[{"enemy_type":"mote","count":78,"interval":0.13,"health_multiplier":2.68},{"enemy_type":"shade","count":54,"interval":0.13,"health_multiplier":2.7}]},
+    {"round":61,"coin_payout":1180,"groups":[{"enemy_type":"splitter","count":22,"interval":0.26,"health_multiplier":2.72},{"enemy_type":"skitter","count":78,"interval":0.12,"health_multiplier":2.74}]},
+    {"round":62,"coin_payout":1240,"groups":[{"enemy_type":"mender","count":12,"interval":0.58,"health_multiplier":2.78},{"enemy_type":"husk","count":34,"interval":0.26,"health_multiplier":2.8}]},
+    {"round":63,"coin_payout":1300,"groups":[{"enemy_type":"shade","count":58,"interval":0.12,"health_multiplier":2.84},{"enemy_type":"mote","count":82,"interval":0.12,"health_multiplier":2.86}]},
+    {"round":64,"coin_payout":1360,"groups":[{"enemy_type":"splitter","count":24,"interval":0.24,"health_multiplier":2.9},{"enemy_type":"mender","count":13,"interval":0.54,"health_multiplier":2.9}]},
+    {"round":65,"coin_payout":1425,"groups":[{"enemy_type":"skitter","count":86,"interval":0.11,"health_multiplier":2.94},{"enemy_type":"husk","count":38,"interval":0.24,"health_multiplier":2.95}]},
+    {"round":66,"coin_payout":1490,"groups":[{"enemy_type":"shade","count":62,"interval":0.11,"health_multiplier":3.0},{"enemy_type":"splitter","count":26,"interval":0.22,"health_multiplier":3.02}]},
+    {"round":67,"coin_payout":1560,"groups":[{"enemy_type":"mender","count":14,"interval":0.5,"health_multiplier":3.05},{"enemy_type":"mote","count":90,"interval":0.11,"health_multiplier":3.08}]},
+    {"round":68,"coin_payout":1630,"groups":[{"enemy_type":"husk","count":42,"interval":0.22,"health_multiplier":3.12},{"enemy_type":"skitter","count":92,"interval":0.1,"health_multiplier":3.12}]},
+    {"round":69,"coin_payout":1700,"groups":[{"enemy_type":"splitter","count":28,"interval":0.2,"health_multiplier":3.16},{"enemy_type":"shade","count":68,"interval":0.1,"health_multiplier":3.18}]},
+    {"round":70,"coin_payout":1780,"groups":[{"enemy_type":"mender","count":15,"interval":0.46,"health_multiplier":3.22},{"enemy_type":"mote","count":96,"interval":0.1,"health_multiplier":3.24},{"enemy_type":"husk","count":44,"interval":0.2,"health_multiplier":3.25}]},
+    {"round":71,"coin_payout":1860,"groups":[{"enemy_type":"skitter","count":100,"interval":0.095,"health_multiplier":3.28},{"enemy_type":"splitter","count":30,"interval":0.19,"health_multiplier":3.3}]},
+    {"round":72,"coin_payout":1940,"groups":[{"enemy_type":"shade","count":72,"interval":0.095,"health_multiplier":3.34},{"enemy_type":"mender","count":16,"interval":0.42,"health_multiplier":3.35}]},
+    {"round":73,"coin_payout":2030,"groups":[{"enemy_type":"husk","count":48,"interval":0.18,"health_multiplier":3.4},{"enemy_type":"mote","count":104,"interval":0.095,"health_multiplier":3.42}]},
+    {"round":74,"coin_payout":2120,"groups":[{"enemy_type":"splitter","count":32,"interval":0.18,"health_multiplier":3.46},{"enemy_type":"skitter","count":106,"interval":0.09,"health_multiplier":3.48}]},
+    {"round":75,"coin_payout":2210,"groups":[{"enemy_type":"mender","count":17,"interval":0.4,"health_multiplier":3.52},{"enemy_type":"shade","count":78,"interval":0.09,"health_multiplier":3.54}]},
+    {"round":76,"coin_payout":2300,"groups":[{"enemy_type":"husk","count":52,"interval":0.16,"health_multiplier":3.6},{"enemy_type":"splitter","count":34,"interval":0.16,"health_multiplier":3.62}]},
+    {"round":77,"coin_payout":2390,"groups":[{"enemy_type":"mote","count":112,"interval":0.085,"health_multiplier":3.66},{"enemy_type":"mender","count":18,"interval":0.38,"health_multiplier":3.68}]},
+    {"round":78,"coin_payout":2490,"groups":[{"enemy_type":"skitter","count":116,"interval":0.08,"health_multiplier":3.72},{"enemy_type":"shade","count":84,"interval":0.085,"health_multiplier":3.74}]},
+    {"round":79,"coin_payout":2600,"groups":[{"enemy_type":"splitter","count":38,"interval":0.14,"health_multiplier":3.8},{"enemy_type":"husk","count":56,"interval":0.14,"health_multiplier":3.82},{"enemy_type":"mender","count":20,"interval":0.35,"health_multiplier":3.84}]},
+    {"round":80,"coin_payout":2750,"groups":[{"enemy_type":"mote","count":124,"interval":0.075,"health_multiplier":3.9},{"enemy_type":"shade","count":90,"interval":0.08,"health_multiplier":3.92}]},
+    {"round":81,"coin_payout":2860,"groups":[{"enemy_type":"husk","count":60,"interval":0.13,"health_multiplier":3.98},{"enemy_type":"skitter","count":124,"interval":0.075,"health_multiplier":4.0}]},
+    {"round":82,"coin_payout":2980,"groups":[{"enemy_type":"mender","count":22,"interval":0.32,"health_multiplier":4.05},{"enemy_type":"splitter","count":42,"interval":0.13,"health_multiplier":4.08}]},
+    {"round":83,"coin_payout":3100,"groups":[{"enemy_type":"shade","count":96,"interval":0.075,"health_multiplier":4.12},{"enemy_type":"mote","count":132,"interval":0.07,"health_multiplier":4.14}]},
+    {"round":84,"coin_payout":3220,"groups":[{"enemy_type":"husk","count":64,"interval":0.12,"health_multiplier":4.2},{"enemy_type":"mender","count":23,"interval":0.3,"health_multiplier":4.22}]},
+    {"round":85,"coin_payout":3350,"groups":[{"enemy_type":"splitter","count":46,"interval":0.12,"health_multiplier":4.28},{"enemy_type":"skitter","count":136,"interval":0.065,"health_multiplier":4.3}]},
+    {"round":86,"coin_payout":3480,"groups":[{"enemy_type":"shade","count":102,"interval":0.065,"health_multiplier":4.36},{"enemy_type":"husk","count":68,"interval":0.11,"health_multiplier":4.38}]},
+    {"round":87,"coin_payout":3620,"groups":[{"enemy_type":"mender","count":25,"interval":0.28,"health_multiplier":4.44},{"enemy_type":"mote","count":144,"interval":0.065,"health_multiplier":4.46}]},
+    {"round":88,"coin_payout":3760,"groups":[{"enemy_type":"splitter","count":50,"interval":0.11,"health_multiplier":4.52},{"enemy_type":"skitter","count":144,"interval":0.06,"health_multiplier":4.54}]},
+    {"round":89,"coin_payout":3900,"groups":[{"enemy_type":"shade","count":110,"interval":0.06,"health_multiplier":4.62},{"enemy_type":"mender","count":26,"interval":0.26,"health_multiplier":4.64}]},
+    {"round":90,"coin_payout":4050,"groups":[{"enemy_type":"husk","count":76,"interval":0.1,"health_multiplier":4.7},{"enemy_type":"mote","count":156,"interval":0.06,"health_multiplier":4.72},{"enemy_type":"splitter","count":52,"interval":0.1,"health_multiplier":4.74}]},
+    {"round":91,"coin_payout":4200,"groups":[{"enemy_type":"skitter","count":160,"interval":0.055,"health_multiplier":4.82},{"enemy_type":"mender","count":28,"interval":0.24,"health_multiplier":4.84}]},
+    {"round":92,"coin_payout":4360,"groups":[{"enemy_type":"shade","count":118,"interval":0.055,"health_multiplier":4.92},{"enemy_type":"husk","count":80,"interval":0.095,"health_multiplier":4.94}]},
+    {"round":93,"coin_payout":4520,"groups":[{"enemy_type":"splitter","count":56,"interval":0.095,"health_multiplier":5.02},{"enemy_type":"mote","count":164,"interval":0.055,"health_multiplier":5.04}]},
+    {"round":94,"coin_payout":4680,"groups":[{"enemy_type":"mender","count":30,"interval":0.22,"health_multiplier":5.12},{"enemy_type":"skitter","count":168,"interval":0.05,"health_multiplier":5.14}]},
+    {"round":95,"coin_payout":4850,"groups":[{"enemy_type":"husk","count":86,"interval":0.085,"health_multiplier":5.22},{"enemy_type":"shade","count":124,"interval":0.05,"health_multiplier":5.24}]},
+    {"round":96,"coin_payout":5020,"groups":[{"enemy_type":"splitter","count":60,"interval":0.085,"health_multiplier":5.32},{"enemy_type":"mender","count":32,"interval":0.2,"health_multiplier":5.34}]},
+    {"round":97,"coin_payout":5200,"groups":[{"enemy_type":"mote","count":176,"interval":0.05,"health_multiplier":5.42},{"enemy_type":"skitter","count":176,"interval":0.045,"health_multiplier":5.44}]},
+    {"round":98,"coin_payout":5380,"groups":[{"enemy_type":"shade","count":132,"interval":0.045,"health_multiplier":5.54},{"enemy_type":"husk","count":92,"interval":0.08,"health_multiplier":5.56}]},
+    {"round":99,"coin_payout":5570,"groups":[{"enemy_type":"splitter","count":66,"interval":0.075,"health_multiplier":5.66},{"enemy_type":"mender","count":34,"interval":0.18,"health_multiplier":5.68},{"enemy_type":"skitter","count":184,"interval":0.04,"health_multiplier":5.7}]},
+    {"round":100,"coin_payout":5800,"groups":[{"enemy_type":"mote","count":190,"interval":0.04,"health_multiplier":5.8},{"enemy_type":"shade","count":140,"interval":0.04,"health_multiplier":5.82},{"enemy_type":"husk","count":100,"interval":0.075,"health_multiplier":5.85}]}
+  ],
+  "boss_rounds": {
+    "40":{"enemy_type":"stone_colossus","display_name":"Stone Colossus","health_multiplier":1.0},
+    "60":{"enemy_type":"shadow_shifter","display_name":"Shadow Shifter","health_multiplier":1.0},
+    "80":{"enemy_type":"gale_warden","display_name":"Gale Warden","health_multiplier":1.0},
+    "100":{"enemy_type":"void_reaver","display_name":"Void Reaver","health_multiplier":1.0},
+    "120":{"enemy_type":"void_reaver","display_name":"Void Reaver Ascendant","health_multiplier":1.25}
   },
-  {
-    "wave_id": 2,
-    "is_night": false,
-    "spawn_delay": 1.1,
-    "groups": [
-      {"enemy_type": "mote", "count": 20, "interval": 0.9},
-      {"enemy_type": "skitter", "count": 5, "interval": 0.8}
-    ],
-    "reward": 60
+  "boss_rush": {
+    "rounds": [
+      {"round":1,"coin_payout":260,"groups":[{"enemy_type":"stone_colossus","display_name":"Stone Colossus","count":1,"interval":0.8,"health_multiplier":0.3,"is_boss":true},{"enemy_type":"mote","count":6,"interval":0.55,"health_multiplier":1.0}]},
+      {"round":2,"coin_payout":320,"groups":[{"enemy_type":"stone_colossus","display_name":"Stone Colossus","count":1,"interval":0.8,"health_multiplier":0.42,"is_boss":true},{"enemy_type":"husk","count":4,"interval":0.65,"health_multiplier":0.7},{"enemy_type":"mender","count":2,"interval":0.9,"health_multiplier":0.5}]},
+      {"round":3,"coin_payout":400,"groups":[{"enemy_type":"shadow_shifter","display_name":"Shadow Shifter","count":1,"interval":0.8,"health_multiplier":0.36,"is_boss":true},{"enemy_type":"shade","count":8,"interval":0.5,"health_multiplier":1.6},{"enemy_type":"skitter","count":8,"interval":0.45,"health_multiplier":1.5}]},
+      {"round":4,"coin_payout":520,"groups":[{"enemy_type":"shadow_shifter","display_name":"Shadow Shifter","count":1,"interval":0.9,"health_multiplier":0.5,"is_boss":true},{"enemy_type":"gale_warden","display_name":"Gale Warden","count":1,"interval":0.9,"health_multiplier":0.18,"is_boss":true},{"enemy_type":"skitter","count":6,"interval":0.45,"health_multiplier":2.0}]},
+      {"round":5,"coin_payout":640,"groups":[{"enemy_type":"gale_warden","display_name":"Gale Warden","count":1,"interval":0.8,"health_multiplier":0.46,"speed_multiplier":1.05,"is_boss":true},{"enemy_type":"husk","count":4,"interval":0.7,"health_multiplier":1.2},{"enemy_type":"mender","count":2,"interval":0.9,"health_multiplier":0.9}]},
+      {"round":6,"coin_payout":760,"groups":[{"enemy_type":"gale_warden","display_name":"Gale Warden","count":1,"interval":0.8,"health_multiplier":0.58,"speed_multiplier":1.05,"is_boss":true},{"enemy_type":"void_reaver","display_name":"Void Reaver","count":1,"interval":0.9,"health_multiplier":0.28,"speed_multiplier":1.04,"is_boss":true},{"enemy_type":"mote","count":10,"interval":0.4,"health_multiplier":2.0}]},
+      {"round":7,"coin_payout":900,"groups":[{"enemy_type":"void_reaver","display_name":"Void Reaver","count":1,"interval":0.9,"health_multiplier":0.5,"speed_multiplier":1.06,"is_boss":true},{"enemy_type":"stone_colossus","display_name":"Stone Colossus","count":1,"interval":0.9,"health_multiplier":0.55,"speed_multiplier":1.05,"is_boss":true},{"enemy_type":"mender","count":4,"interval":0.8,"health_multiplier":1.3}]},
+      {"round":8,"coin_payout":1080,"groups":[{"enemy_type":"void_reaver","display_name":"Void Reaver","count":1,"interval":0.9,"health_multiplier":0.63,"speed_multiplier":1.06,"is_boss":true},{"enemy_type":"shadow_shifter","display_name":"Shadow Shifter","count":1,"interval":0.9,"health_multiplier":0.5,"speed_multiplier":1.05,"is_boss":true},{"enemy_type":"shade","count":8,"interval":0.45,"health_multiplier":2.4}]},
+      {"round":9,"coin_payout":1300,"groups":[{"enemy_type":"void_reaver","display_name":"Void Reaver","count":1,"interval":0.9,"health_multiplier":0.75,"speed_multiplier":1.08,"is_boss":true},{"enemy_type":"gale_warden","display_name":"Gale Warden","count":1,"interval":0.9,"health_multiplier":0.46,"speed_multiplier":1.08,"is_boss":true},{"enemy_type":"skitter","count":8,"interval":0.4,"health_multiplier":3.2},{"enemy_type":"husk","count":4,"interval":0.65,"health_multiplier":2.0}]},
+      {"round":10,"coin_payout":1800,"groups":[{"enemy_type":"void_reaver","display_name":"Void Reaver Ascendant","count":1,"interval":0.8,"health_multiplier":0.9,"speed_multiplier":1.12,"is_boss":true},{"enemy_type":"shade","count":6,"interval":0.5,"health_multiplier":3.0},{"enemy_type":"husk","count":4,"interval":0.7,"health_multiplier":2.4},{"enemy_type":"mender","count":2,"interval":0.9,"health_multiplier":1.6}]}
+    ]
   },
-  {
-    "wave_id": 3,
-    "is_night": false,
-    "spawn_delay": 1.0,
-    "groups": [
-      {"enemy_type": "skitter", "count": 15, "interval": 0.7},
-      {"enemy_type": "mote", "count": 15, "interval": 0.8}
-    ],
-    "reward": 70
-  },
-  {
-    "wave_id": 4,
-    "is_night": false,
-    "spawn_delay": 0.9,
-    "groups": [
-      {"enemy_type": "husk", "count": 2, "interval": 2.0},
-      {"enemy_type": "mote", "count": 20, "interval": 0.7}
-    ],
-    "reward": 85
-  },
-  {
-    "wave_id": 5,
-    "is_night": false,
-    "spawn_delay": 0.9,
-    "groups": [
-      {"enemy_type": "shade", "count": 5, "interval": 1.0},
-      {"enemy_type": "skitter", "count": 15, "interval": 0.6}
-    ],
-    "reward": 100
-  },
-  {
-    "wave_id": 10,
-    "is_night": true,
-    "spawn_delay": 0.8,
-    "groups": [
-      {"enemy_type": "shade", "count": 20, "interval": 0.8},
-      {"enemy_type": "husk", "count": 5, "interval": 1.5}
-    ],
-    "reward": 200
-  },
-  {
-    "wave_id": 20,
-    "is_night": false,
-    "spawn_delay": 1.0,
-    "groups": [
-      {"enemy_type": "colossus", "count": 1, "interval": 5.0},
-      {"enemy_type": "splitter", "count": 4, "interval": 2.0}
-    ],
-    "reward": 500
-  },
-  {
-    "wave_id": 40,
-    "is_night": true,
-    "spawn_delay": 0.8,
-    "groups": [
-      {"enemy_type": "colossus", "count": 2, "interval": 4.0},
-      {"enemy_type": "mender", "count": 6, "interval": 1.5}
-    ],
-    "reward": 1000
-  },
-  {
-    "wave_id": 60,
-    "is_night": false,
-    "spawn_delay": 0.7,
-    "groups": [
-      {"enemy_type": "colossus", "count": 3, "interval": 3.0},
-      {"enemy_type": "splitter", "count": 15, "interval": 1.0}
-    ],
-    "reward": 2000
-  },
-  {
-    "wave_id": 80,
-    "is_night": true,
-    "spawn_delay": 0.6,
-    "groups": [
-      {"enemy_type": "colossus", "count": 5, "interval": 2.5},
-      {"enemy_type": "mender", "count": 12, "interval": 1.0},
-      {"enemy_type": "shade", "count": 40, "interval": 0.5}
-    ],
-    "reward": 5000
+  "freeplay": {
+    "health_growth":1.045,
+    "count_growth":1.005,
+    "speed_growth":1.006,
+    "payout_growth":1.04,
+    "coin_payout_base":5800,
+    "boss_interval":20,
+    "groups":[
+      {"enemy_type":"mote","count":150,"interval":0.07,"health_multiplier":5.8},
+      {"enemy_type":"skitter","count":100,"interval":0.06,"health_multiplier":5.9},
+      {"enemy_type":"husk","count":70,"interval":0.1,"health_multiplier":5.95},
+      {"enemy_type":"shade","count":100,"interval":0.07,"health_multiplier":5.82},
+      {"enemy_type":"splitter","count":20,"interval":0.22,"health_multiplier":5.9},
+      {"enemy_type":"mender","count":12,"interval":0.4,"health_multiplier":5.95}
+    ]
   }
-]
+}
